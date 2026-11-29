@@ -6,9 +6,15 @@
 - [Υπολογιστής κόστους](https://kataskevastis.gr/): εκτίμηση εύρους κόστους και αίτημα για αναλυτική προσφορά.
 - [Συχνές ερωτήσεις](https://kataskevastis.gr/#faq): ενδεικτικά κόστη ανά τ.μ. και τι περιλαμβάνει η εκτίμηση.
 
+
 - [Κόστος ανακαίνισης](https://kataskevastis.gr/anakainisi-kostos.html)
 - [Κόστος μονώσεων](https://kataskevastis.gr/monosi-kostos.html)
 - [Κόστος μονοκατοικίας](https://kataskevastis.gr/monokatoikia-kostos.html)
+- [Κόστος πολυκατοικίας](https://kataskevastis.gr/polykatoikia-kostos.html)
+- [Κόστος πισίνας](https://kataskevastis.gr/pisina-kostos.html)
+- [Κόστος περίφραξης](https://kataskevastis.gr/perifraxi-kostos.html)
+- [Κόστος χτιστού barbeque](https://kataskevastis.gr/barbeque-kostos.html)
+- [Κόστος πέργκολας](https://kataskevastis.gr/pergola-kostos.html)
 
 ## Σημειώσεις
 - Οι τιμές είναι ενδεικτικές, χωρίς δεσμευτικό χαρακτήρα, και ενημερώνονται περιοδικά με βάση στοιχεία της ΕΛΣΤΑΤ.
