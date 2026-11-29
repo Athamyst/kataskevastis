@@ -184,7 +184,7 @@ textarea { resize: vertical; line-height: 1.45; }
 
       <div class="row">
         <div>
-          <label class="lbl" for="region">Περιοχή</label>
+          <label class="lbl" for="region">Περιφερειακή ενότητα</label>
           <select id="region"></select>
         </div>
         <div id="siteWrap">
@@ -354,12 +354,80 @@ const DATA = {
     pool:    { label: 'Πισίνα από σκυρόδεμα', unit: 'τ.μ. επιφάνειας', def: 30, max: 200, tiers: [[1000, 1400], [1400, 1900], [1900, 2800]] }
   },
   floors: { house: { min: 1, max: 3, def: 1 }, apt: { min: 2, max: 12, def: 4 } },
-  regions: [
-    { id: 'attiki', label: 'Αττική', k: 1.0 },
-    { id: 'thess', label: 'Θεσσαλονίκη', k: 0.95 },
-    { id: 'other', label: 'Άλλη ηπειρωτική Ελλάδα', k: 0.9 },
-    { id: 'islands', label: 'Νησιά', k: 1.2 }
-  ],
+  regions: [{"id":"u01","label":"Κεντρικός Τομέας Αθηνών","group":"Αττική","k":1.0},
+    {"id":"u02","label":"Βόρειος Τομέας Αθηνών","group":"Αττική","k":1.0},
+    {"id":"u03","label":"Δυτικός Τομέας Αθηνών","group":"Αττική","k":1.0},
+    {"id":"u04","label":"Νότιος Τομέας Αθηνών","group":"Αττική","k":1.0},
+    {"id":"u05","label":"Ανατολική Αττική","group":"Αττική","k":1.0},
+    {"id":"u06","label":"Δυτική Αττική","group":"Αττική","k":1.0},
+    {"id":"u07","label":"Πειραιάς","group":"Αττική","k":1.0},
+    {"id":"u08","label":"Νήσοι Αττικής","group":"Αττική","k":1.2},
+    {"id":"u09","label":"Θεσσαλονίκη","group":"Κεντρική Μακεδονία","k":0.95},
+    {"id":"u10","label":"Ημαθία","group":"Κεντρική Μακεδονία","k":0.9},
+    {"id":"u11","label":"Κιλκίς","group":"Κεντρική Μακεδονία","k":0.9},
+    {"id":"u12","label":"Πέλλα","group":"Κεντρική Μακεδονία","k":0.9},
+    {"id":"u13","label":"Πιερία","group":"Κεντρική Μακεδονία","k":0.9},
+    {"id":"u14","label":"Σέρρες","group":"Κεντρική Μακεδονία","k":0.9},
+    {"id":"u15","label":"Χαλκιδική","group":"Κεντρική Μακεδονία","k":0.9},
+    {"id":"u16","label":"Έβρος","group":"Ανατολική Μακεδονία και Θράκη","k":0.9},
+    {"id":"u17","label":"Ξάνθη","group":"Ανατολική Μακεδονία και Θράκη","k":0.9},
+    {"id":"u18","label":"Ροδόπη","group":"Ανατολική Μακεδονία και Θράκη","k":0.9},
+    {"id":"u19","label":"Δράμα","group":"Ανατολική Μακεδονία και Θράκη","k":0.9},
+    {"id":"u20","label":"Καβάλα","group":"Ανατολική Μακεδονία και Θράκη","k":0.9},
+    {"id":"u21","label":"Θάσος","group":"Ανατολική Μακεδονία και Θράκη","k":1.2},
+    {"id":"u22","label":"Γρεβενά","group":"Δυτική Μακεδονία","k":0.9},
+    {"id":"u23","label":"Καστοριά","group":"Δυτική Μακεδονία","k":0.9},
+    {"id":"u24","label":"Κοζάνη","group":"Δυτική Μακεδονία","k":0.9},
+    {"id":"u25","label":"Φλώρινα","group":"Δυτική Μακεδονία","k":0.9},
+    {"id":"u26","label":"Άρτα","group":"Ήπειρος","k":0.9},
+    {"id":"u27","label":"Θεσπρωτία","group":"Ήπειρος","k":0.9},
+    {"id":"u28","label":"Ιωάννινα","group":"Ήπειρος","k":0.9},
+    {"id":"u29","label":"Πρέβεζα","group":"Ήπειρος","k":0.9},
+    {"id":"u30","label":"Καρδίτσα","group":"Θεσσαλία","k":0.9},
+    {"id":"u31","label":"Λάρισα","group":"Θεσσαλία","k":0.9},
+    {"id":"u32","label":"Μαγνησία","group":"Θεσσαλία","k":0.9},
+    {"id":"u33","label":"Σποράδες","group":"Θεσσαλία","k":1.2},
+    {"id":"u34","label":"Τρίκαλα","group":"Θεσσαλία","k":0.9},
+    {"id":"u35","label":"Βοιωτία","group":"Στερεά Ελλάδα","k":0.9},
+    {"id":"u36","label":"Εύβοια","group":"Στερεά Ελλάδα","k":0.9},
+    {"id":"u37","label":"Ευρυτανία","group":"Στερεά Ελλάδα","k":0.9},
+    {"id":"u38","label":"Φθιώτιδα","group":"Στερεά Ελλάδα","k":0.9},
+    {"id":"u39","label":"Φωκίδα","group":"Στερεά Ελλάδα","k":0.9},
+    {"id":"u40","label":"Αιτωλοακαρνανία","group":"Δυτική Ελλάδα","k":0.9},
+    {"id":"u41","label":"Αχαΐα","group":"Δυτική Ελλάδα","k":0.9},
+    {"id":"u42","label":"Ηλεία","group":"Δυτική Ελλάδα","k":0.9},
+    {"id":"u43","label":"Αργολίδα","group":"Πελοπόννησος","k":0.9},
+    {"id":"u44","label":"Αρκαδία","group":"Πελοπόννησος","k":0.9},
+    {"id":"u45","label":"Κορινθία","group":"Πελοπόννησος","k":0.9},
+    {"id":"u46","label":"Λακωνία","group":"Πελοπόννησος","k":0.9},
+    {"id":"u47","label":"Μεσσηνία","group":"Πελοπόννησος","k":0.9},
+    {"id":"u48","label":"Ζάκυνθος","group":"Ιόνια Νησιά","k":1.2},
+    {"id":"u49","label":"Ιθάκη","group":"Ιόνια Νησιά","k":1.2},
+    {"id":"u50","label":"Κέρκυρα","group":"Ιόνια Νησιά","k":1.2},
+    {"id":"u51","label":"Κεφαλονιά","group":"Ιόνια Νησιά","k":1.2},
+    {"id":"u52","label":"Λευκάδα","group":"Ιόνια Νησιά","k":1.2},
+    {"id":"u53","label":"Ικαρία","group":"Βόρειο Αιγαίο","k":1.2},
+    {"id":"u54","label":"Λέσβος","group":"Βόρειο Αιγαίο","k":1.2},
+    {"id":"u55","label":"Λήμνος","group":"Βόρειο Αιγαίο","k":1.2},
+    {"id":"u56","label":"Σάμος","group":"Βόρειο Αιγαίο","k":1.2},
+    {"id":"u57","label":"Χίος","group":"Βόρειο Αιγαίο","k":1.2},
+    {"id":"u58","label":"Άνδρος","group":"Νότιο Αιγαίο","k":1.2},
+    {"id":"u59","label":"Θήρα","group":"Νότιο Αιγαίο","k":1.2},
+    {"id":"u60","label":"Κάλυμνος","group":"Νότιο Αιγαίο","k":1.2},
+    {"id":"u61","label":"Κάρπαθος","group":"Νότιο Αιγαίο","k":1.2},
+    {"id":"u62","label":"Κέα-Κύθνος","group":"Νότιο Αιγαίο","k":1.2},
+    {"id":"u63","label":"Κως","group":"Νότιο Αιγαίο","k":1.2},
+    {"id":"u64","label":"Μήλος","group":"Νότιο Αιγαίο","k":1.2},
+    {"id":"u65","label":"Μύκονος","group":"Νότιο Αιγαίο","k":1.2},
+    {"id":"u66","label":"Νάξος","group":"Νότιο Αιγαίο","k":1.2},
+    {"id":"u67","label":"Πάρος","group":"Νότιο Αιγαίο","k":1.2},
+    {"id":"u68","label":"Ρόδος","group":"Νότιο Αιγαίο","k":1.2},
+    {"id":"u69","label":"Σύρος","group":"Νότιο Αιγαίο","k":1.2},
+    {"id":"u70","label":"Τήνος","group":"Νότιο Αιγαίο","k":1.2},
+    {"id":"u71","label":"Ηράκλειο","group":"Κρήτη","k":1.2},
+    {"id":"u72","label":"Λασίθι","group":"Κρήτη","k":1.2},
+    {"id":"u73","label":"Ρέθυμνο","group":"Κρήτη","k":1.2},
+    {"id":"u74","label":"Χανιά","group":"Κρήτη","k":1.2}],
   sites: [
     { id: 'flat', label: 'Επίπεδο, εύκολη πρόσβαση', k: 1.0 },
     { id: 'slope', label: 'Μέτρια κλίση ή στενή πρόσβαση', k: 1.08 },
@@ -466,7 +534,7 @@ function calc(s) {
 
 const $ = id => document.getElementById(id);
 const eur = v => new Intl.NumberFormat('el-GR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(v);
-const state = { type: 'house', tier: 1, smallItem: 'bbq', region: 'attiki', site: 'flat', qty: 150, floors: 1, extras: {}, ins: {}, indirect: true, conting: true };
+const state = { type: 'house', tier: 1, smallItem: 'bbq', region: 'u01', site: 'flat', qty: 150, floors: 1, extras: {}, ins: {}, indirect: true, conting: true };
 const GROUPS = [
   { g: 'base', label: 'Βασική κατασκευή', color: 'var(--accent)' },
   { g: 'extras', label: 'Πρόσθετα', color: 'var(--rebar)' },
@@ -620,7 +688,7 @@ function fillLead() {
   const sm = state._summary; if (!sm || !(state.qty > 0)) { $('leadEst').textContent = 'Συμπλήρωσε πρώτα τον υπολογιστή πιο πάνω.'; $('leadEstField').value = ''; return; }
   const T = DATA.types[state.type];
   const what = state.type === 'small' ? DATA.small[state.smallItem].label : T.label;
-  const txt = what + ', ' + state.qty + ' ' + currentUnit() + ' (' + T.tierNames[state.tier] + ', ' + DATA.regions.find(r => r.id === state.region).label + ')\n' +
+  const txt = what + ', ' + state.qty + ' ' + currentUnit() + ' (' + T.tierNames[state.tier] + ', ' + (() => { const r = DATA.regions.find(r => r.id === state.region); return r.label + ', ' + r.group; })() + ')\n' +
     'Εύρος: ' + eur(sm.lo) + ' έως ' + eur(sm.hi) + ' (μέση τιμή ' + eur(sm.mid) + ')\n' +
     sm.r.lines.map(l => '- ' + l.label + ': ' + eur(nice(l.lo)) + ' έως ' + eur(nice(l.hi))).join('\n');
   $('leadEst').textContent = txt; $('leadEstField').value = txt;
@@ -630,7 +698,7 @@ function init() {
   radio($('typeSeg'), 'type', Object.entries(DATA.types).map(([id, t]) => ({ value: id, label: t.label, sub: t.sub })), state.type, v => {
     state.type = v; state.tier = 1; buildTypeDependent(true); update();
   });
-  const reg = $('region'); DATA.regions.forEach(r => { const o = document.createElement('option'); o.value = r.id; o.textContent = r.label; reg.appendChild(o); });
+  const reg = $('region'); let og = null; DATA.regions.forEach(r => { if (!og || og.label !== r.group) { og = document.createElement('optgroup'); og.label = r.group; reg.appendChild(og); } const o = document.createElement('option'); o.value = r.id; o.textContent = r.label; og.appendChild(o); }); reg.value = state.region;
   const site = $('site'); DATA.sites.forEach(r => { const o = document.createElement('option'); o.value = r.id; o.textContent = r.label; site.appendChild(o); });
   reg.addEventListener('change', () => { state.region = reg.value; update(); });
   site.addEventListener('change', () => { state.site = site.value; update(); });
