@@ -185,15 +185,15 @@
       { id: 'roof', l: 'Στέγαση', kind: 'select', choices: [{ v: 'flat', l: 'Δώμα (ταράτσα)' }, { v: 'tiled', l: 'Κεραμοσκεπή' }], def: 'flat' }
     ],
     reno: [
-      { id: 'demo', l: 'Αποξηλώσεις και μπάζα', kind: 'check', def: true },
+      { id: 'demo', l: 'Αποξηλώσεις και μπάζα', kind: 'check', def: c => c.tier > 0 },
       { id: 'repairs', l: 'Μικροεπισκευές', kind: 'check', def: true },
       { id: 'paint', l: 'Βάψιμο σε όλο το σπίτι', kind: 'check', def: true },
-      { id: 'floor', l: 'Δάπεδα', kind: 'select', choices: ch(RENO_FLOORS), def: c => ['tile', 'tile', 'wood'][c.tier] },
+      { id: 'floor', l: 'Δάπεδα', kind: 'select', choices: ch(RENO_FLOORS), def: c => ['laminate', 'tile', 'wood'][c.tier] },
       { id: 'baths', l: 'Ανακαίνιση μπάνιου', kind: 'num', unit: 'τεμ.', max: 6, def: c => c.tier > 0 ? 1 : 0 },
       { id: 'kitchen', l: 'Νέα κουζίνα', kind: 'num', unit: 'μ. πάγκου', max: 15, def: c => c.tier > 0 ? 4 : 0 },
-      { id: 'elec', l: 'Ηλεκτρολογικά', kind: 'select', choices: [{ v: 'none', l: 'Χωρίς αλλαγή' }, { v: 'partial', l: 'Νέος πίνακας και μερική αλλαγή' }, { v: 'full', l: 'Πλήρης αλλαγή' }], def: c => ['partial', 'full', 'full'][c.tier] },
+      { id: 'elec', l: 'Ηλεκτρολογικά', kind: 'select', choices: [{ v: 'none', l: 'Χωρίς αλλαγή' }, { v: 'partial', l: 'Νέος πίνακας και μερική αλλαγή' }, { v: 'full', l: 'Πλήρης αλλαγή' }], def: c => ['none', 'full', 'full'][c.tier] },
       { id: 'plumb', l: 'Νέα υδραυλικά', kind: 'check', def: c => c.tier > 0 },
-      { id: 'doors', l: 'Εσωτερικές πόρτες', kind: 'num', unit: 'τεμ.', max: 20, def: c => round(c.qty / 18) },
+      { id: 'doors', l: 'Εσωτερικές πόρτες', kind: 'num', unit: 'τεμ.', max: 20, def: c => c.tier > 0 ? round(c.qty / 18) : 0 },
       { id: 'secDoor', l: 'Πόρτα ασφαλείας', kind: 'check', def: c => c.tier === 2 },
       { id: 'windows', l: 'Νέα κουφώματα (περίπου 2 m² το καθένα)', kind: 'num', unit: 'τεμ.', max: 40, def: c => c.tier === 2 ? round(c.qty / 12) : 0 },
       { id: 'win', l: 'Τύπος κουφωμάτων', kind: 'select', choices: winChoices, def: 'alu', show: c => (o(c, 'windows') || 0) > 0 },
@@ -212,7 +212,7 @@
       { id: 'kind', l: 'Τύπος περίφραξης', kind: 'select', choices: ch(FENCES), def: 'rail' },
       { id: 'gates', l: 'Αυλόπορτες', kind: 'num', unit: 'τεμ.', max: 6, def: 0 }
     ],
-    shed: [{ id: 'kind', l: 'Τύπος', kind: 'select', choices: ch(SHEDS), def: c => ['wood', 'masonry', 'masonry'][c.tier] }],
+    shed: [{ id: 'kind', l: 'Τύπος', kind: 'select', choices: ch(SHEDS), def: c => ['wood', 'wood', 'masonry'][c.tier] }],
     pool: [{ id: 'finish', l: 'Επένδυση λεκάνης', kind: 'select', choices: ch(POOLF), def: 'mosaic' }]
   };
 

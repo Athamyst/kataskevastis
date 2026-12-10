@@ -119,7 +119,7 @@
         <legend>Έμμεσα κόστη</legend>
         <div class="checks">
           <label><input type="checkbox" id="indirect"><span>Μελέτες, άδεια και επίβλεψη<small id="indirectSmall"></small></span></label>
-          <label><input type="checkbox" id="conting" checked><span>Απρόβλεπτα 5 έως 10%<small>Ανακάλυψη εδάφους, αλλαγές στη πορεία, ανατιμήσεις υλικών.</small></span></label>
+          <label><input type="checkbox" id="conting" checked><span>Απρόβλεπτα 5%<small>Ανακάλυψη εδάφους, αλλαγές στη πορεία, ανατιμήσεις υλικών.</small></span></label>
         </div>
       </fieldset>
     </form>
@@ -151,7 +151,7 @@
             <tbody id="matLines"></tbody>
           </table>
         </div>
-        <p class="note">Τα ποσά στους πίνακες είναι μέσες τιμές του εύρους. Ποσότητες από τυπικές αναλογίες ανά τ.μ., με φύρα. Μέση τιμή αγοράς χωρίς ΦΠΑ. Η εργασία και τα μικροϋλικά του συνεργείου μετρούν στη στήλη «Εργασία».</p>
+        <p class="note">Ποσότητες από τυπικές αναλογίες ανά τ.μ., με φύρα. Μέση τιμή αγοράς χωρίς ΦΠΑ. Η εργασία και τα μικροϋλικά του συνεργείου μετρούν στη στήλη «Εργασία». Το εύρος είναι ±10% γύρω από την εκτίμηση.</p>
       </details>
       <div class="actions">
         <button type="button" id="copy">Αντιγραφή εκτίμησης</button>
@@ -273,7 +273,7 @@
       <li>Δεν περιλαμβάνονται: αξία οικοπέδου, έπιπλα και ηλεκτρικές συσκευές, ΦΠΑ και φόροι όπου εφαρμόζονται. Επιβεβαίωσε τα φορολογικά με λογιστή.</li>
       <li>Η εκτίμηση χωρίζεται σε εργασία και υλικά. Οι ποσότητες υλικών (π.χ. σκυρόδεμα, οπλισμός, πλακάκια, κόλλα, χρώμα, μονωτικά) υπολογίζονται από τυπικές αναλογίες ανά τ.μ., με φύρα. Οι τιμές υλικών και εργασιών είναι μέσες τιμές αγοράς Αττικής χωρίς ΦΠΑ και αναπροσαρμόζονται με τους δείκτες κόστους κατασκευής της ΕΛΣΤΑΤ.</li>
       <li>Οι τιμές μονώσεων είναι ενδεικτικά εύρη για τοποθετημένο σύστημα ανά τ.μ. επιφάνειας, με υλικά και εργασία. Οι επιφάνειες (τοίχοι, δώμα, κουφώματα) στις νέες κατασκευές είναι εκτίμηση από την έκταση και τους ορόφους.</li>
-      <li>Το εύρος αντικατοπτρίζει την πραγματική διασπορά τιμών. Για δεσμευτικό κόστος χρειάζεται μελέτη και προμέτρηση.</li>
+      <li>Η εκτίμηση περιλαμβάνει όφελος και γενικά έξοδα εργολάβου 18% και απρόβλεπτα 5%. Το εύρος είναι ±10% γύρω από την εκτίμηση. Για δεσμευτικό κόστος χρειάζεται μελέτη και προμέτρηση.</li>
     </ul>
       <p style="margin-top:10px">Τελευταία ενημέρωση τιμών: <span id="priceDate">Δεκέμβριος 2026</span>.</p>
     </div>
@@ -446,23 +446,20 @@ function calc(s) {
   const region = DATA.regions.find(r => r.id === s.region).k;
   const site = T.noSite ? 1 : DATA.sites.find(x => x.id === s.site).k;
   const m = MODEL.calc(s, P, region, site);
-  const lines = m.phases.map(p => ({ label: p.ph, lab: p.lab, mat: p.mat, lo: p.lab[0] + p.mat[0], hi: p.lab[1] + p.mat[1], rows: p.rows }));
-  if (m.sub[0] > 0) lines.push({ label: 'Γενικά έξοδα και όφελος εργολάβου', lo: m.oh[0], hi: m.oh[1], g: 'oh' });
-  let inLo = 0, inHi = 0;
-  if (s.indirect && m.sub[0] > 0) {
-    inLo = m.sub[0] * T.indirect[0]; inHi = m.sub[1] * T.indirect[1];
-    if (inHi > 0) lines.push({ label: 'Μελέτες, άδεια, επίβλεψη', lo: inLo, hi: inHi, g: 'indirect' });
-  }
-  let cLo = 0, cHi = 0;
-  if (s.conting && m.sub[0] > 0) {
-    cLo = (m.sub[0] + inLo) * DATA.contingency[0]; cHi = (m.sub[1] + inHi) * DATA.contingency[1];
-    lines.push({ label: 'Απρόβλεπτα', lo: cLo, hi: cHi, g: 'conting' });
-  }
-  const tLo = m.sub[0] + inLo + cLo, tHi = m.sub[1] + inHi + cHi;
-  const mid = (tLo + tHi) / 2;
   const avg = a => (a[0] + a[1]) / 2;
-  const groups = { lab: avg(m.lab), mat: avg(m.mat), oh: avg(m.oh), indirect: (inLo + inHi) / 2, conting: (cLo + cHi) / 2 };
-  return { lines, lo: tLo, hi: tHi, mid, qty: m.qty, groups, materials: m.materials, perUnit: m.qty > 0 ? mid / m.qty : 0 };
+  // Καθαρή τιμή: μέση τιμή υλικών και εργασίας για τις εκτιμώμενες ποσότητες
+  const lines = m.phases.map(p => ({ label: p.ph, lab: avg(p.lab), mat: avg(p.mat), v: avg(p.lab) + avg(p.mat), rows: p.rows }));
+  const lab = avg(m.lab), mat = avg(m.mat), base = lab + mat;
+  const OH = P.overhead == null ? 0.18 : P.overhead, CT = P.contingency == null ? 0.05 : P.contingency, SP = P.spread == null ? 0.1 : P.spread;
+  const oh = base * OH;
+  if (base > 0) lines.push({ label: 'Όφελος και γενικά έξοδα εργολάβου (' + Math.round(OH * 100) + '%)', v: oh, g: 'oh' });
+  const ind = s.indirect ? (base + oh) * avg(T.indirect) : 0;
+  if (ind > 0) lines.push({ label: 'Μελέτες, άδεια, επίβλεψη (' + Math.round(avg(T.indirect) * 1000) / 10 + '%)', v: ind, g: 'indirect' });
+  const ct = s.conting ? (base + oh + ind) * CT : 0;
+  if (ct > 0) lines.push({ label: 'Απρόβλεπτα (' + Math.round(CT * 100) + '%)', v: ct, g: 'conting' });
+  const mid = base + oh + ind + ct;
+  const groups = { lab, mat, oh, indirect: ind, conting: ct };
+  return { lines, lo: mid * (1 - SP), hi: mid * (1 + SP), mid, qty: m.qty, groups, materials: m.materials, perUnit: m.qty > 0 ? mid / m.qty : 0 };
 }
 
 const $ = id => document.getElementById(id);
@@ -472,7 +469,7 @@ const state = { type: 'house', tier: 1, smallItem: 'bbq', region: 'u01', site: '
 const GROUPS = [
   { g: 'lab', label: 'Εργασία', color: 'var(--accent)' },
   { g: 'mat', label: 'Υλικά', color: 'var(--rebar)' },
-  { g: 'oh', label: 'Γενικά έξοδα και όφελος εργολάβου', color: 'var(--ins)' },
+  { g: 'oh', label: 'Όφελος και γενικά έξοδα εργολάβου', color: 'var(--ins)' },
   { g: 'indirect', label: 'Μελέτες, άδεια, επίβλεψη', color: 'var(--slate)' },
   { g: 'conting', label: 'Απρόβλεπτα', color: 'var(--line)' }
 ];
@@ -672,13 +669,12 @@ function update() {
     const tr = document.createElement('tr');
     tr.innerHTML = '<td></td><td class="n"></td><td class="n"></td><td class="n"></td>';
     tr.children[0].textContent = l.label;
-    if (l.lab) {
-      const ml = (l.lab[0] + l.lab[1]) / 2, mm = (l.mat[0] + l.mat[1]) / 2;
-      tr.children[1].textContent = ml > 0 ? eur(nice(ml)) : '–';
-      tr.children[2].textContent = mm > 0 ? eur(nice(mm)) : '–';
+    if (l.rows) {
+      tr.children[1].textContent = l.lab > 0 ? eur(nice(l.lab)) : '–';
+      tr.children[2].textContent = l.mat > 0 ? eur(nice(l.mat)) : '–';
       tr.children[0].title = l.rows.map(x => x.l + ': ' + num(x.q) + ' ' + x.u).join('\n');
     } else { tr.className = 'aux'; tr.children[1].textContent = ''; tr.children[2].textContent = ''; }
-    tr.children[3].textContent = eur(nice((l.lo + l.hi) / 2));
+    tr.children[3].textContent = eur(nice(l.v));
     tb.appendChild(tr);
   });
   $('tLab').textContent = eur(nice(r.groups.lab)); $('tMat').textContent = eur(nice(r.groups.mat));
@@ -712,9 +708,9 @@ function summaryText() {
   }).filter(Boolean);
   return what + ', ' + state.qty + ' ' + currentUnit() + ' (' + T.tierNames[state.tier] + ', ' + reg.label + ', ' + reg.group + ')\n' +
     (opts.length ? 'Επιλογές: ' + opts.join(' · ') + '\n' : '') +
-    'Εύρος: ' + eur(sm.lo) + ' έως ' + eur(sm.hi) + ' (μέση τιμή ' + eur(sm.mid) + ')\n' +
+    'Εκτίμηση: ' + eur(sm.mid) + ' (εύρος ' + eur(sm.lo) + ' έως ' + eur(sm.hi) + ')\n' +
     'Εργασία περίπου ' + eur(nice(sm.r.groups.lab)) + ', υλικά περίπου ' + eur(nice(sm.r.groups.mat)) + '\n' +
-    sm.r.lines.map(l => '- ' + l.label + ': ' + eur(nice(l.lo)) + ' έως ' + eur(nice(l.hi))).join('\n');
+    sm.r.lines.map(l => '- ' + l.label + ': ' + eur(nice(l.v))).join('\n');
 }
 
 function fillLead() {
