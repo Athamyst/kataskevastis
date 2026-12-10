@@ -1,6 +1,6 @@
 # kataskevastis.gr
 
-> Δωρεάν υπολογιστής κόστους κατασκευής για την Ελλάδα: μονοκατοικία, πολυκατοικία, ανακαίνιση, μονώσεις και μικροκατασκευές (barbeque, πέργκολα, περίφραξη, αποθήκη, πισίνα). Δίνει εύρος κόστους με ανάλυση ανά κατηγορία. Φτιάχτηκε από πολιτικό μηχανικό.
+> Δωρεάν υπολογιστής κόστους κατασκευής για την Ελλάδα: μονοκατοικία, πολυκατοικία, ανακαίνιση, μονώσεις και μικροκατασκευές (barbeque, πέργκολα, περίφραξη, πισίνα). Δίνει εύρος κόστους με ανάλυση ανά κατηγορία. Φτιάχτηκε από πολιτικό μηχανικό.
 
 ## Κύριες σελίδες
 - [Υπολογιστής κόστους](https://kataskevastis.gr/): εκτίμηση εύρους κόστους και αίτημα για αναλυτική προσφορά.
@@ -15,6 +15,16 @@
 - [Κόστος περίφραξης](https://kataskevastis.gr/perifraxi-kostos.html)
 - [Κόστος χτιστού barbeque](https://kataskevastis.gr/barbeque-kostos.html)
 - [Κόστος πέργκολας](https://kataskevastis.gr/pergola-kostos.html)
+
+## Περιοχές και οδηγοί
+- [Ανακαίνιση διαμερίσματος στην Αθήνα: κόστος και διαδικασία](https://kataskevastis.gr/anakainisi-diamerismatos-athina.html)
+- [Ανακαίνιση σπιτιού στα βόρεια προάστια](https://kataskevastis.gr/anakainisi-voria-proastia.html)
+- [Ανακαίνιση σπιτιού στα νότια προάστια](https://kataskevastis.gr/anakainisi-notia-proastia.html)
+- [Κατασκευή μονοκατοικίας στην Αττική: κόστος και βήματα](https://kataskevastis.gr/monokatoikia-attiki.html)
+- [Χρειάζεται άδεια για ανακαίνιση;](https://kataskevastis.gr/adeia-anakainisis.html)
+- [Εξοικονομώ: τι ισχύει τώρα (Δεκέμβριος 2026)](https://kataskevastis.gr/exoikonomo-2026.html)
+- [Αυθαίρετα και τακτοποίηση: προθεσμία έως 31/3/2028](https://kataskevastis.gr/afthaireta-taktopoiisi.html)
+- [Ηλεκτρονική ταυτότητα κτιρίου: πότε χρειάζεται](https://kataskevastis.gr/taftotita-ktiriou.html)
 
 ## Σημειώσεις
 - Οι τιμές είναι ενδεικτικές, χωρίς δεσμευτικό χαρακτήρα, και ενημερώνονται περιοδικά με βάση στοιχεία της ΕΛΣΤΑΤ.
