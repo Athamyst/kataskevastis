@@ -5,22 +5,98 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ευχαριστούμε</title>
 <meta name="robots" content="noindex">
-<style>
-:root { --bg:#f2f4f6; --ink:#15212c; --muted:#5b6875; --accent:#1d4f91; color-scheme: light; }
-@media (prefers-color-scheme: dark) { :root { --bg:#0f161d; --ink:#e8edf2; --muted:#9aa8b6; --accent:#6ea4e8; color-scheme: dark; } }
-body { margin:0; background:var(--bg); color:var(--ink); font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; line-height:1.6; }
-main { max-width: 620px; margin: 0 auto; padding: 56px 16px; }
-h1 { font-size: 30px; line-height: 1.2; margin: 0 0 10px; }
-p { color: var(--muted); }
-a { color: var(--accent); }
-</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0f1b2a">
+<meta property="og:site_name" content="kataskevastis.gr">
+<meta property="og:image" content="https://kataskevastis.gr/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="kataskevastis.gr: υπολογιστής κόστους κατασκευής">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/manrope-greek.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-greek.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-<main>
-  <h1>Το αίτημά σου στάλθηκε</h1>
-  <p>Ευχαριστώ. Θα επικοινωνήσω μαζί σου στο email που έδωσες, συνήθως μέσα σε λίγες εργάσιμες ημέρες.</p>
-  <p><a href="/">Επιστροφή στον υπολογιστή</a></p>
+<a class="skip" href="#main">Μετάβαση στο περιεχόμενο</a>
+<header class="topbar" id="top">
+  <div class="container">
+    <a class="logo" href="/" aria-label="kataskevastis.gr, αρχική"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#f26a1b"/><path d="M7 15.5 16 8l9 7.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 14v10h12V14" fill="none" stroke="#fff" stroke-width="2.8" stroke-linejoin="round"/><path d="M14.5 24v-5h3v5" fill="#fff"/></svg>kataskevastis<span>.gr</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Μενού"><span></span></button>
+    <nav class="mainnav" id="mainnav" aria-label="Κύριο μενού">
+      <a href="/#ypologistis">Υπολογιστής</a>
+      <a href="/#odigoi">Οδηγοί κόστους</a>
+      <a href="/#epaggelmaties" class="pro">Για επαγγελματίες</a>
+      <a href="/#prosfora" class="quote">Ζήτα προσφορά</a>
+    </nav>
+  </div>
+</header>
+<section class="page-hero">
+  <div class="container">
+    <div class="crumbs"><a href="/">Αρχική</a> › Ευχαριστούμε</div>
+    <h1>Το αίτημά σου στάλθηκε</h1>
+    
+  </div>
+</section>
+<main id="main" class="page-body">
+  <div class="container">
+<article class="panel simple">
+<p>Ευχαριστώ. Θα επικοινωνήσω μαζί σου στο email που έδωσες, συνήθως μέσα σε λίγες εργάσιμες ημέρες.</p>
+<p style="margin-top:24px"><a class="btn" href="/">Επιστροφή στον υπολογιστή</a></p>
+</article>
+
+  </div>
 </main>
+<footer class="sitefoot">
+  <div class="container">
+    <div class="cols">
+      <div>
+        <a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#f26a1b"/><path d="M7 15.5 16 8l9 7.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 14v10h12V14" fill="none" stroke="#fff" stroke-width="2.8" stroke-linejoin="round"/><path d="M14.5 24v-5h3v5" fill="#fff"/></svg>kataskevastis<span>.gr</span></a>
+        <p>Δωρεάν εκτιμήσεις κόστους κατασκευής για όλη την Ελλάδα, από πολιτικό μηχανικό. Ενδεικτικές τιμές, χωρίς δεσμευτικό χαρακτήρα.</p>
+        <p>Επικοινωνία: <a href="mailto:info@kataskevastis.gr">info@kataskevastis.gr</a></p>
+      </div>
+      <div>
+        <h3>Οδηγοί κόστους</h3>
+        <ul>
+          <li><a href="/monokatoikia-kostos.html">Κόστος: μονοκατοικία</a></li>
+          <li><a href="/polykatoikia-kostos.html">Κόστος: πολυκατοικία</a></li>
+          <li><a href="/anakainisi-kostos.html">Κόστος: ανακαίνιση</a></li>
+          <li><a href="/monosi-kostos.html">Κόστος: μονώσεις</a></li>
+          <li><a href="/pisina-kostos.html">Κόστος: πισίνα</a></li>
+          <li><a href="/pergola-kostos.html">Κόστος: πέργκολα</a></li>
+          <li><a href="/perifraxi-kostos.html">Κόστος: περίφραξη</a></li>
+          <li><a href="/barbeque-kostos.html">Κόστος: barbeque</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Ο ιστότοπος</h3>
+        <ul>
+          <li><a href="/#ypologistis">Υπολογιστής κόστους</a></li>
+          <li><a href="/#prosfora">Ζήτα προσφορά</a></li>
+          <li><a href="/#epaggelmaties">Για επαγγελματίες</a></li>
+          <li><a href="/privacy.html">Πολιτική απορρήτου</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">© 2026 kataskevastis.gr · Οι τιμές είναι ενδεικτικές και δεν αντικαθιστούν μελέτη, προμέτρηση ή προσφορά.</div>
+  </div>
+</footer>
+<a class="btn sticky-cta" href="/#prosfora" id="stickyCta">Ζήτα δωρεάν προσφορά</a>
+<script>
+(function () {
+  var bar = document.querySelector('.topbar'), btn = bar && bar.querySelector('.menu-btn');
+  if (btn) {
+    btn.addEventListener('click', function () { var o = bar.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
+    bar.querySelectorAll('.mainnav a').forEach(function (a) { a.addEventListener('click', function () { bar.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }); });
+  }
+  var cta = document.getElementById('stickyCta'), lead = document.getElementById('prosfora');
+  if (cta && lead && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { es.forEach(function (e) { cta.classList.toggle('away', e.isIntersecting); }); }, { threshold: 0.05 }).observe(lead);
+  }
+})();
+</script>
 <!-- Cloudflare Web Analytics (χωρίς cookies) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "957947db6f4245b9a145c934d5b22c0c"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
