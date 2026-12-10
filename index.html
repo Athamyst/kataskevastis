@@ -729,5 +729,7 @@ fetch('/prices.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).t
   update();
 }).catch(() => {});
 </script>
+<!-- Cloudflare Web Analytics (χωρίς cookies) -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "CF_BEACON_TOKEN"}'></script>
 </body>
 </html>
