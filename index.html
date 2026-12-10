@@ -13,151 +13,51 @@
 <meta name="robots" content="index,follow,max-snippet:-1">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Υπολογιστής κόστους κατασκευής", "url": "https://kataskevastis.gr/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "el", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Δωρεάν υπολογιστής εκτίμησης κόστους κατασκευής για μονοκατοικία, πολυκατοικία, ανακαίνιση και μικροκατασκευές στην Ελλάδα."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Πόσο κοστίζει να χτίσω μονοκατοικία στην Ελλάδα;", "acceptedAnswer": {"@type": "Answer", "text": "Ως ενδεικτικό εύρος, μια νέα μονοκατοικία κοστίζει περίπου 1.500 έως 3.500 € ανά τ.μ. δόμησης, ανάλογα με τις προδιαγραφές, την περιοχή και τη δυσκολία του οικοπέδου. Ο υπολογιστής αυτής της σελίδας δίνει εύρος με ανάλυση ανά κατηγορία."}}, {"@type": "Question", "name": "Πόσο κοστίζει η ανακαίνιση διαμερίσματος ανά τ.μ.;", "acceptedAnswer": {"@type": "Answer", "text": "Μια ανακαίνιση κοστίζει περίπου 250 έως 1.400 € ανά τ.μ., από ελαφριά ανανέωση μέχρι πλήρη ανακαίνιση με αλλαγή δικτύων και κουφωμάτων."}}, {"@type": "Question", "name": "Πόσο κοστίζει μια πολυκατοικία ανά τ.μ.;", "acceptedAnswer": {"@type": "Answer", "text": "Για πολυκατοικία το ενδεικτικό εύρος είναι περίπου 1.300 έως 2.900 € ανά τ.μ. δόμησης, χωρίς την αξία του οικοπέδου."}}, {"@type": "Question", "name": "Τι περιλαμβάνεται στην εκτίμηση;", "acceptedAnswer": {"@type": "Answer", "text": "Βασική κατασκευή, προαιρετικά extra και μονώσεις, μελέτες, άδεια και επίβλεψη, και απρόβλεπτα. Δεν περιλαμβάνονται το οικόπεδο, τα έπιπλα και οι συσκευές, ο ΦΠΑ και οι φόροι."}}, {"@type": "Question", "name": "Πόσο ακριβής είναι η εκτίμηση;", "acceptedAnswer": {"@type": "Answer", "text": "Είναι ενδεικτική και δεν αντικαθιστά μελέτη ή προμέτρηση. Οι τιμές ανά τ.μ. βασίζονται σε εκτιμήσεις αγοράς και προσαρμόζονται με στοιχεία της ΕΛΣΤΑΤ. Για δεσμευτικό κόστος ζήτησε προσφορά."}}, {"@type": "Question", "name": "Πόσο κοστίζουν οι μονώσεις;", "acceptedAnswer": {"@type": "Answer", "text": "Οι τιμές μονώσεων είναι ενδεικτικά εύρη για τοποθετημένο σύστημα ανά τ.μ. επιφάνειας, με υλικά και εργασία. Ο υπολογιστής τις προσθέτει ξεχωριστά, ώστε να βλέπεις πόσο επηρεάζουν το συνολικό κόστος."}}]}]}</script>
 <link rel="canonical" href="https://kataskevastis.gr/">
-<style>
-/* Layout idea: two columns, form on the left, sticky estimate sheet on the right; stacks on phones. */
-:root {
-  --bg: #f2f4f6;
-  --panel: #ffffff;
-  --ink: #15212c;
-  --muted: #5b6875;
-  --line: #d5dbe1;
-  --accent: #1d4f91;
-  --accent-ink: #ffffff;
-  --rebar: #c4781f;
-  --slate: #7b8a99;
-  --soft: #e6ecf3; --ins: #2a8a7e;
-  --font-display: "Arial Narrow", "Roboto Condensed", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0f161d; --panel: #18222c; --ink: #e8edf2; --muted: #9aa8b6; --line: #2c3946;
-    --accent: #6ea4e8; --accent-ink: #0b1620; --rebar: #e0a050; --slate: #6f7f8f; --soft: #1f2d3a; --ins: #5cc4b6;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0f161d; --panel: #18222c; --ink: #e8edf2; --muted: #9aa8b6; --line: #2c3946;
-  --accent: #6ea4e8; --accent-ink: #0b1620; --rebar: #e0a050; --slate: #6f7f8f; --soft: #1f2d3a; --ins: #5cc4b6;
-  color-scheme: dark;
-}
-* { box-sizing: border-box; }
-html, body { margin: 0; }
-body {
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.5;
-}
-.wrap { max-width: 1080px; margin: 0 auto; padding: 28px 16px 48px; }
-header h1 {
-  font-family: var(--font-display);
-  font-size: clamp(28px, 5vw, 40px);
-  line-height: 1.1;
-  margin: 0 0 6px;
-  font-weight: 700;
-  text-wrap: balance;
-}
-header p { margin: 0; color: var(--muted); max-width: 62ch; }
-.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 20px; margin-top: 24px; align-items: start; }
-@media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } }
-.form { display: flex; flex-direction: column; gap: 20px; }
-fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
-legend, .lbl {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 15px;
-  letter-spacing: .02em;
-  text-transform: uppercase;
-  color: var(--muted);
-  padding: 0;
-  margin-bottom: 8px;
-  display: block;
-}
-.seg { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
-.seg input { position: absolute; opacity: 0; pointer-events: none; }
-.seg label {
-  display: block; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px;
-  cursor: pointer; background: var(--panel); font-weight: 500; line-height: 1.3;
-}
-.seg label small { display: block; color: var(--muted); font-weight: 400; font-size: 13px; }
-.seg input:checked + label { border-color: var(--accent); background: var(--soft); box-shadow: inset 0 0 0 1px var(--accent); }
-.seg input:focus-visible + label { outline: 3px solid var(--accent); outline-offset: 2px; }
-.row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
-input[type="number"], input[type="text"], textarea, select {
-  width: 100%; font: inherit; color: var(--ink); background: var(--panel);
-  border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; min-height: 44px;
-}
-input[type="number"]:focus-visible, input[type="text"]:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.unit-wrap { position: relative; }
-.unit-wrap .u { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 14px; pointer-events: none; }
-.unit-wrap input { padding-right: 90px; }
-.hint { font-size: 13px; color: var(--muted); margin: 6px 0 0; min-height: 1.2em; }
-.extras { display: flex; flex-direction: column; gap: 8px; }
-.extra { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; }
-.extra .name { display: flex; gap: 10px; align-items: center; }
-.extra .rng { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
-.extra input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--accent); flex: none; }
-.extra input[type="number"] { width: 90px; min-height: 38px; padding: 6px 10px; }
-.checks { display: flex; flex-direction: column; gap: 10px; }
-.checks label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
-.checks input { width: 20px; height: 20px; accent-color: var(--accent); flex: none; margin-top: 2px; }
-.checks small { color: var(--muted); display: block; font-size: 13px; }
-
-.sheet { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 16px; }
-@media (max-width: 860px) { .sheet { position: static; } }
-.sheet .kicker { font-family: var(--font-display); text-transform: uppercase; letter-spacing: .04em; font-size: 14px; color: var(--muted); font-weight: 600; }
-.total { font-family: var(--font-display); font-weight: 700; font-size: clamp(38px, 8vw, 52px); line-height: 1; font-variant-numeric: tabular-nums; margin: 4px 0; }
-.range { color: var(--muted); font-variant-numeric: tabular-nums; }
-.range b { color: var(--ink); font-weight: 600; }
-.bar { display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: var(--soft); }
-.bar span { display: block; height: 100%; min-width: 0; }
-.legend { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
-.legend li { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: 8px; align-items: center; }
-.legend i { width: 12px; height: 12px; border-radius: 3px; display: block; }
-.legend .v { font-variant-numeric: tabular-nums; color: var(--muted); }
-table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
-th, td { text-align: left; padding: 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-th { font-weight: 500; color: var(--muted); }
-td.n, th.n { text-align: right; white-space: nowrap; padding-left: 8px; }
-tfoot td { font-weight: 600; border-bottom: 0; }
-.tablewrap { overflow-x: auto; }
-.actions { display: flex; flex-wrap: wrap; gap: 8px; }
-button, .btn {
-  font: inherit; font-weight: 600; border-radius: 8px; padding: 10px 14px; min-height: 44px; cursor: pointer;
-  border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); text-decoration: none; display: inline-flex; align-items: center;
-}
-button.ghost, .btn.ghost { background: transparent; color: var(--accent); }
-.note { font-size: 13px; color: var(--muted); margin: 0; }
-.foot { margin-top: 28px; font-size: 13px; color: var(--muted); max-width: 80ch; }
-.foot h2 { font-family: var(--font-display); font-size: 16px; text-transform: uppercase; letter-spacing: .03em; margin: 0 0 6px; color: var(--ink); }
-.foot ul { margin: 0; padding-left: 18px; }
-textarea { resize: vertical; line-height: 1.45; }
-.lead { margin-top: 20px; display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 16px; }
-.lead h2 { font-family: var(--font-display); font-size: 24px; margin: 0; }
-.lead p { margin: 0; color: var(--muted); max-width: 70ch; }
-.lead .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
-.lead .full { grid-column: 1 / -1; }
-.lead .req { color: var(--rebar); }
-.lead .est { background: var(--soft); border-radius: 8px; padding: 12px 14px; font-size: 14px; white-space: pre-wrap; font-variant-numeric: tabular-nums; }
-.lead .consent label { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; cursor: pointer; }
-.lead .consent input { width: 20px; height: 20px; accent-color: var(--accent); flex: none; margin-top: 2px; }
-.lead .hp { position: absolute; left: -9999px; height: 0; overflow: hidden; }
-.sitefoot { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px 18px; }
-.sitefoot a { color: var(--accent); }
-[hidden] { display: none !important; }
-@media (prefers-reduced-motion: no-preference) { .bar span { transition: width .2s ease; } }
-</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0f1b2a">
+<meta property="og:site_name" content="kataskevastis.gr">
+<meta property="og:image" content="https://kataskevastis.gr/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="kataskevastis.gr: υπολογιστής κόστους κατασκευής">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/manrope-greek.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-greek.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-<div class="wrap">
-  <header>
+<a class="skip" href="#main">Μετάβαση στο περιεχόμενο</a>
+<header class="topbar" id="top">
+  <div class="container">
+    <a class="logo" href="/" aria-label="kataskevastis.gr, αρχική"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#f26a1b"/><path d="M7 15.5 16 8l9 7.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 14v10h12V14" fill="none" stroke="#fff" stroke-width="2.8" stroke-linejoin="round"/><path d="M14.5 24v-5h3v5" fill="#fff"/></svg>kataskevastis<span>.gr</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Μενού"><span></span></button>
+    <nav class="mainnav" id="mainnav" aria-label="Κύριο μενού">
+      <a href="/#ypologistis" aria-current="page">Υπολογιστής</a>
+      <a href="/#odigoi">Οδηγοί κόστους</a>
+      <a href="/#epaggelmaties" class="pro">Για επαγγελματίες</a>
+      <a href="#prosfora" class="quote">Ζήτα προσφορά</a>
+    </nav>
+  </div>
+</header>
+<section class="hero">
+  <div class="container">
+    <span class="kicker-pill">Δωρεάν · Τιμές 2026</span>
     <h1>Πόσο θα κοστίσει η κατασκευή σου;</h1>
-    <p>Από ένα χτιστό barbeque μέχρι μια πολυκατοικία. Διάλεξε τι θα χτίσεις και δες άμεσα ένα εύρος κόστους με ανάλυση. Φτιαγμένο από πολιτικό μηχανικό, με τιμές της ελληνικής αγοράς.</p>
-  </header>
+    <p class="lede">Από ένα χτιστό barbeque μέχρι μια πολυκατοικία. Διάλεξε τι θα χτίσεις και δες άμεσα ένα εύρος κόστους με ανάλυση, προσαρμοσμένο στην περιοχή σου.</p>
+    <div class="ctas"><a class="btn" href="#ypologistis">Υπολόγισε τώρα</a><a class="btn light" href="#prosfora">Ζήτα προσφορά</a></div>
+    <ul class="trust">
+      <li><b>74</b>περιφερειακές ενότητες</li>
+      <li><b>8</b>οδηγοί κόστους</li>
+      <li><b>0 €</b>χωρίς εγγραφή</li>
+      <li><b>ΠΜ</b>από πολιτικό μηχανικό</li>
+    </ul>
+  </div>
+</section>
 
+<main id="main">
+<div class="container calc-wrap" id="ypologistis">
   <div class="grid">
     <form class="panel form" id="form" onsubmit="return false">
       <fieldset>
@@ -219,7 +119,7 @@ textarea { resize: vertical; line-height: 1.45; }
     </form>
 
     <aside class="panel sheet" aria-live="polite">
-      <div>
+      <div class="est-box">
         <div class="kicker">Εκτίμηση κόστους</div>
         <div class="total" id="mid">—</div>
         <div class="range" id="range"></div>
@@ -238,18 +138,55 @@ textarea { resize: vertical; line-height: 1.45; }
       </div>
       <div class="actions">
         <button type="button" id="copy">Αντιγραφή εκτίμησης</button>
-        <a class="btn ghost" href="#prosfora">Ζήτησε αναλυτική προσφορά</a>
+        <a class="btn ghost" href="#prosfora">Ζήτα αναλυτική προσφορά</a>
       </div>
       <p class="note" id="copyMsg" role="status"></p>
       <p class="note">Ενδεικτική εκτίμηση για προκαταρκτικό προϋπολογισμό. Δεν αντικαθιστά προμέτρηση ή προσφορά εργολάβου.</p>
     </aside>
   </div>
+</div>
 
+<section class="section" aria-labelledby="howTitle">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Πώς λειτουργεί</span><h2 id="howTitle">Από την ιδέα στον προϋπολογισμό, σε 3 βήματα</h2></div>
+    <ol class="steps">
+      <li><h3>Υπολόγισε</h3><p>Διάλεξε έργο, τ.μ., ποιότητα και περιοχή. Βλέπεις αμέσως εύρος κόστους με ανάλυση.</p></li>
+      <li><h3>Ζήτα προσφορά</h3><p>Στείλε το αίτημά σου με ένα κλικ. Η εκτίμησή σου επισυνάπτεται αυτόματα.</p></li>
+      <li><h3>Προχώρα με σιγουριά</h3><p>Συζητάμε το έργο σου και ξέρεις από πριν τι να περιμένεις.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="odigoi" aria-labelledby="guidesTitle" style="padding-top:0">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Οδηγοί κόστους</span><h2 id="guidesTitle">Τιμές ανά τύπο έργου</h2><p>Ενδεικτικά εύρη για το 2026, με παραδείγματα και απαντήσεις στις πιο συχνές ερωτήσεις.</p></div>
+    <div class="cards">
+      <a class="card" href="/monokatoikia-kostos.html"><span class="price">1.500 – 3.500 €/τ.μ.</span><span class="t">Μονοκατοικία</span><span class="d">Νέα κατοικία, ανά επίπεδο ποιότητας</span><span class="go">Δες τον οδηγό →</span></a>
+      <a class="card" href="/polykatoikia-kostos.html"><span class="price">1.300 – 2.900 €/τ.μ.</span><span class="t">Πολυκατοικία</span><span class="d">Κόστος ανά τ.μ. δόμησης</span><span class="go">Δες τον οδηγό →</span></a>
+      <a class="card" href="/anakainisi-kostos.html"><span class="price">250 – 1.400 €/τ.μ.</span><span class="t">Ανακαίνιση</span><span class="d">Από ελαφριά ανανέωση ως πλήρη</span><span class="go">Δες τον οδηγό →</span></a>
+      <a class="card" href="/monosi-kostos.html"><span class="price">25 – 100 €/τ.μ.</span><span class="t">Μονώσεις</span><span class="d">Ταράτσα, θερμοπρόσοψη, δάπεδο</span><span class="go">Δες τον οδηγό →</span></a>
+      <a class="card" href="/pisina-kostos.html"><span class="price">1.000 – 2.800 €/τ.μ.</span><span class="t">Πισίνα</span><span class="d">Από σκυρόδεμα, ανά τ.μ. επιφάνειας</span><span class="go">Δες τον οδηγό →</span></a>
+      <a class="card" href="/pergola-kostos.html"><span class="price">220 – 900 €/τ.μ.</span><span class="t">Πέργκολα</span><span class="d">Ξύλινη, αλουμινίου ή μεταλλική</span><span class="go">Δες τον οδηγό →</span></a>
+      <a class="card" href="/perifraxi-kostos.html"><span class="price">60 – 260 €/μ.μ.</span><span class="t">Περίφραξη</span><span class="d">Περίφραξη οικοπέδου ανά μέτρο</span><span class="go">Δες τον οδηγό →</span></a>
+      <a class="card" href="/barbeque-kostos.html"><span class="price">900 – 6.000 €</span><span class="t">Χτιστό barbeque</span><span class="d">Ανά κατασκευή, με πάγκο</span><span class="go">Δες τον οδηγό →</span></a>
+    </div>
+  </div>
+</section>
+
+<div class="container">
   <section class="panel lead" id="prosfora" aria-labelledby="leadTitle">
-    <h2 id="leadTitle">Ζήτησε αναλυτική προσφορά</h2>
-    <p>Αν θέλεις πιο ακριβή εκτίμηση από την ενδεικτική, στείλε το αίτημά σου. Η εκτίμηση που έφτιαξες πιο πάνω επισυνάπτεται αυτόματα. Θα επικοινωνήσω μαζί σου για να συζητήσουμε το έργο.</p>
+    <div class="lead-side">
+      <h2 id="leadTitle">Ζήτα αναλυτική προσφορά</h2>
+      <p>Αν θέλεις πιο ακριβή εκτίμηση από την ενδεικτική, στείλε το αίτημά σου. Η εκτίμηση που έφτιαξες πιο πάνω επισυνάπτεται αυτόματα. Θα επικοινωνήσω μαζί σου για να συζητήσουμε το έργο.</p>
+      <ul>
+        <li>Χωρίς χρέωση και χωρίς δέσμευση</li>
+        <li>Απάντηση από πολιτικό μηχανικό</li>
+        <li>Τα στοιχεία σου δεν πωλούνται σε τρίτους</li>
+      </ul>
+    </div>
     <form name="lead" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field" id="leadForm">
       <input type="hidden" name="form-name" value="lead">
+      <input type="hidden" name="page" value="/">
       <p class="hp" aria-hidden="true"><label>Μην συμπληρώσεις αυτό το πεδίο <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
       <div class="fields">
         <div>
@@ -285,44 +222,82 @@ textarea { resize: vertical; line-height: 1.45; }
         <div class="full consent"><label><input type="checkbox" name="consent_partners" value="yes"><span>Συναινώ να κοινοποιηθούν τα στοιχεία μου και η εκτίμηση στις εξής συνεργαζόμενες εταιρείες: [ΛΙΣΤΑ ΕΤΑΙΡΕΙΩΝ].</span></label></div>
         -->
       </div>
-      <div class="actions" style="margin-top:14px"><button type="submit">Αποστολή αιτήματος</button></div>
+      <button type="submit">Αποστολή αιτήματος</button>
     </form>
   </section>
+</div>
 
-  <section class="foot" id="faq">
-    <h2>Συχνές ερωτήσεις</h2>
-    <details><summary>Πόσο κοστίζει να χτίσω μονοκατοικία στην Ελλάδα;</summary><p>Ως ενδεικτικό εύρος, μια νέα μονοκατοικία κοστίζει περίπου 1.500 έως 3.500 € ανά τ.μ. δόμησης, ανάλογα με τις προδιαγραφές, την περιοχή και τη δυσκολία του οικοπέδου. Ο υπολογιστής αυτής της σελίδας δίνει εύρος με ανάλυση ανά κατηγορία.</p></details>
-    <details><summary>Πόσο κοστίζει η ανακαίνιση διαμερίσματος ανά τ.μ.;</summary><p>Μια ανακαίνιση κοστίζει περίπου 250 έως 1.400 € ανά τ.μ., από ελαφριά ανανέωση μέχρι πλήρη ανακαίνιση με αλλαγή δικτύων και κουφωμάτων.</p></details>
-    <details><summary>Πόσο κοστίζει μια πολυκατοικία ανά τ.μ.;</summary><p>Για πολυκατοικία το ενδεικτικό εύρος είναι περίπου 1.300 έως 2.900 € ανά τ.μ. δόμησης, χωρίς την αξία του οικοπέδου.</p></details>
-    <details><summary>Τι περιλαμβάνεται στην εκτίμηση;</summary><p>Βασική κατασκευή, προαιρετικά extra και μονώσεις, μελέτες, άδεια και επίβλεψη, και απρόβλεπτα. Δεν περιλαμβάνονται το οικόπεδο, τα έπιπλα και οι συσκευές, ο ΦΠΑ και οι φόροι.</p></details>
-    <details><summary>Πόσο ακριβής είναι η εκτίμηση;</summary><p>Είναι ενδεικτική και δεν αντικαθιστά μελέτη ή προμέτρηση. Οι τιμές ανά τ.μ. βασίζονται σε εκτιμήσεις αγοράς και προσαρμόζονται με στοιχεία της ΕΛΣΤΑΤ. Για δεσμευτικό κόστος ζήτησε προσφορά.</p></details>
-    <details><summary>Πόσο κοστίζουν οι μονώσεις;</summary><p>Οι τιμές μονώσεων είναι ενδεικτικά εύρη για τοποθετημένο σύστημα ανά τ.μ. επιφάνειας, με υλικά και εργασία. Ο υπολογιστής τις προσθέτει ξεχωριστά, ώστε να βλέπεις πόσο επηρεάζουν το συνολικό κόστος.</p></details>
-  </section>
+<section class="section" id="epaggelmaties" aria-labelledby="proTitle">
+  <div class="container">
+    <div class="pro-band">
+      <div>
+        <h2 id="proTitle">Είσαι επαγγελματίας της κατασκευής;</h2>
+        <p>Εργολάβος, μηχανικός, συνεργείο ή προμηθευτής υλικών; Ετοιμάζουμε χώρο για επαγγελματίες στο kataskevastis.gr. Στείλε μας email για να ενημερωθείς πρώτος.</p>
+      </div>
+      <a class="btn" href="mailto:info@kataskevastis.gr?subject=%CE%95%CE%BD%CE%B4%CE%B9%CE%B1%CF%86%CE%AD%CF%81%CE%BF%CE%BC%CE%B1%CE%B9%20%CF%89%CF%82%20%CE%B5%CF%80%CE%B1%CE%B3%CE%B3%CE%B5%CE%BB%CE%BC%CE%B1%CF%84%CE%AF%CE%B1%CF%82">Θέλω να ενημερωθώ</a>
+    </div>
+  </div>
+</section>
 
-  <section class="foot">
-    <h2>Τι περιλαμβάνει και τι όχι</h2>
-    <ul>
+<section class="section" id="faq" aria-labelledby="faqTitle" style="padding-top:0">
+  <div class="container" style="max-width:860px">
+    <div class="section-head"><span class="eyebrow">Απορίες</span><h2 id="faqTitle">Συχνές ερωτήσεις</h2></div>
+    <div class="faq">
+      <details><summary>Πόσο κοστίζει να χτίσω μονοκατοικία στην Ελλάδα;</summary><p>Ως ενδεικτικό εύρος, μια νέα μονοκατοικία κοστίζει περίπου 1.500 έως 3.500 € ανά τ.μ. δόμησης, ανάλογα με τις προδιαγραφές, την περιοχή και τη δυσκολία του οικοπέδου. Ο υπολογιστής αυτής της σελίδας δίνει εύρος με ανάλυση ανά κατηγορία.</p></details>
+      <details><summary>Πόσο κοστίζει η ανακαίνιση διαμερίσματος ανά τ.μ.;</summary><p>Μια ανακαίνιση κοστίζει περίπου 250 έως 1.400 € ανά τ.μ., από ελαφριά ανανέωση μέχρι πλήρη ανακαίνιση με αλλαγή δικτύων και κουφωμάτων.</p></details>
+      <details><summary>Πόσο κοστίζει μια πολυκατοικία ανά τ.μ.;</summary><p>Για πολυκατοικία το ενδεικτικό εύρος είναι περίπου 1.300 έως 2.900 € ανά τ.μ. δόμησης, χωρίς την αξία του οικοπέδου.</p></details>
+      <details><summary>Τι περιλαμβάνεται στην εκτίμηση;</summary><p>Βασική κατασκευή, προαιρετικά extra και μονώσεις, μελέτες, άδεια και επίβλεψη, και απρόβλεπτα. Δεν περιλαμβάνονται το οικόπεδο, τα έπιπλα και οι συσκευές, ο ΦΠΑ και οι φόροι.</p></details>
+      <details><summary>Πόσο ακριβής είναι η εκτίμηση;</summary><p>Είναι ενδεικτική και δεν αντικαθιστά μελέτη ή προμέτρηση. Οι τιμές ανά τ.μ. βασίζονται σε εκτιμήσεις αγοράς και προσαρμόζονται με στοιχεία της ΕΛΣΤΑΤ. Για δεσμευτικό κόστος ζήτησε προσφορά.</p></details>
+      <details><summary>Πόσο κοστίζουν οι μονώσεις;</summary><p>Οι τιμές μονώσεων είναι ενδεικτικά εύρη για τοποθετημένο σύστημα ανά τ.μ. επιφάνειας, με υλικά και εργασία. Ο υπολογιστής τις προσθέτει ξεχωριστά, ώστε να βλέπεις πόσο επηρεάζουν το συνολικό κόστος.</p></details>
+    </div>
+    <div class="fine">
+      <h2 style="font-size:18px;margin:30px 0 6px">Τι περιλαμβάνει και τι όχι</h2>
+      <ul>
       <li>Δεν περιλαμβάνονται: αξία οικοπέδου, έπιπλα και ηλεκτρικές συσκευές, ΦΠΑ και φόροι όπου εφαρμόζονται. Επιβεβαίωσε τα φορολογικά με λογιστή.</li>
       <li>Οι τιμές ανά τ.μ. για νέες κατοικίες βασίζονται σε στοιχεία αγοράς και στους δείκτες κόστους κατασκευής της ΕΛΣΤΑΤ για το 2026. Οι τιμές για ανακαινίσεις, μικροκατασκευές και πρόσθετα είναι ενδεικτικά εύρη και αλλάζουν με τα υλικά και τα εργατικά.</li>
       <li>Οι τιμές μονώσεων είναι ενδεικτικά εύρη για τοποθετημένο σύστημα ανά τ.μ. επιφάνειας, με υλικά και εργασία. Οι επιφάνειες στις νέες κατασκευές είναι εκτίμηση από την έκταση και τους ορόφους.</li>
       <li>Το εύρος αντικατοπτρίζει την πραγματική διασπορά τιμών. Για δεσμευτικό κόστος χρειάζεται μελέτη και προμέτρηση.</li>
     </ul>
-    <p style="margin-top:10px">Τελευταία ενημέρωση τιμών: <span id="priceDate">Νοέμβριος 2026</span>.</p>
-  </section>
-
-  <footer class="sitefoot">
-    <span>Ενδεικτικές τιμές, χωρίς δεσμευτικό χαρακτήρα.</span>
-    <a href="/anakainisi-kostos.html">Κόστος ανακαίνισης</a>
-    <a href="/monosi-kostos.html">Κόστος μονώσεων</a>
-    <a href="/monokatoikia-kostos.html">Κόστος μονοκατοικίας</a>
-    <a href="/polykatoikia-kostos.html">Κόστος πολυκατοικίας</a>
-    <a href="/pisina-kostos.html">Κόστος πισίνας</a>
-    <a href="/perifraxi-kostos.html">Κόστος περίφραξης</a>
-    <a href="/barbeque-kostos.html">Κόστος barbeque</a>
-    <a href="/pergola-kostos.html">Κόστος πέργκολας</a>
-    <a href="/privacy.html">Πολιτική απορρήτου</a>
-  </footer>
-</div>
+      <p style="margin-top:10px">Τελευταία ενημέρωση τιμών: <span id="priceDate">Νοέμβριος 2026</span>.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="sitefoot">
+  <div class="container">
+    <div class="cols">
+      <div>
+        <a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#f26a1b"/><path d="M7 15.5 16 8l9 7.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 14v10h12V14" fill="none" stroke="#fff" stroke-width="2.8" stroke-linejoin="round"/><path d="M14.5 24v-5h3v5" fill="#fff"/></svg>kataskevastis<span>.gr</span></a>
+        <p>Δωρεάν εκτιμήσεις κόστους κατασκευής για όλη την Ελλάδα, από πολιτικό μηχανικό. Ενδεικτικές τιμές, χωρίς δεσμευτικό χαρακτήρα.</p>
+        <p>Επικοινωνία: <a href="mailto:info@kataskevastis.gr">info@kataskevastis.gr</a></p>
+      </div>
+      <div>
+        <h3>Οδηγοί κόστους</h3>
+        <ul>
+          <li><a href="/monokatoikia-kostos.html">Κόστος: μονοκατοικία</a></li>
+          <li><a href="/polykatoikia-kostos.html">Κόστος: πολυκατοικία</a></li>
+          <li><a href="/anakainisi-kostos.html">Κόστος: ανακαίνιση</a></li>
+          <li><a href="/monosi-kostos.html">Κόστος: μονώσεις</a></li>
+          <li><a href="/pisina-kostos.html">Κόστος: πισίνα</a></li>
+          <li><a href="/pergola-kostos.html">Κόστος: πέργκολα</a></li>
+          <li><a href="/perifraxi-kostos.html">Κόστος: περίφραξη</a></li>
+          <li><a href="/barbeque-kostos.html">Κόστος: barbeque</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Ο ιστότοπος</h3>
+        <ul>
+          <li><a href="/#ypologistis">Υπολογιστής κόστους</a></li>
+          <li><a href="/#prosfora">Ζήτα προσφορά</a></li>
+          <li><a href="/#epaggelmaties">Για επαγγελματίες</a></li>
+          <li><a href="/privacy.html">Πολιτική απορρήτου</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">© 2026 kataskevastis.gr · Οι τιμές είναι ενδεικτικές και δεν αντικαθιστούν μελέτη, προμέτρηση ή προσφορά.</div>
+  </div>
+</footer>
+<a class="btn sticky-cta" href="#prosfora" id="stickyCta">Ζήτα δωρεάν προσφορά</a>
 
 <script>
 /*CALC-START*/
@@ -728,6 +703,19 @@ fetch('/prices.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).t
   if (p.updatedLabel) $('priceDate').textContent = p.updatedLabel;
   update();
 }).catch(() => {});
+</script>
+<script>
+(function () {
+  var bar = document.querySelector('.topbar'), btn = bar && bar.querySelector('.menu-btn');
+  if (btn) {
+    btn.addEventListener('click', function () { var o = bar.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
+    bar.querySelectorAll('.mainnav a').forEach(function (a) { a.addEventListener('click', function () { bar.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }); });
+  }
+  var cta = document.getElementById('stickyCta'), lead = document.getElementById('prosfora');
+  if (cta && lead && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { es.forEach(function (e) { cta.classList.toggle('away', e.isIntersecting); }); }, { threshold: 0.05 }).observe(lead);
+  }
+})();
 </script>
 <!-- Cloudflare Web Analytics (χωρίς cookies) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "957947db6f4245b9a145c934d5b22c0c"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
