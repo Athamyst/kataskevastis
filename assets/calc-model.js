@@ -185,15 +185,15 @@
       { id: 'roof', l: 'Στέγαση', kind: 'select', choices: [{ v: 'flat', l: 'Δώμα (ταράτσα)' }, { v: 'tiled', l: 'Κεραμοσκεπή' }], def: 'flat' }
     ],
     reno: [
-      { id: 'demo', l: 'Αποξηλώσεις και μπάζα', kind: 'check', def: c => c.tier > 0 },
+      { id: 'demo', l: 'Αποξηλώσεις και μπάζα', kind: 'check', def: true },
       { id: 'repairs', l: 'Μικροεπισκευές', kind: 'check', def: true },
       { id: 'paint', l: 'Βάψιμο σε όλο το σπίτι', kind: 'check', def: true },
-      { id: 'floor', l: 'Δάπεδα', kind: 'select', choices: ch(RENO_FLOORS), def: c => ['laminate', 'tile', 'wood'][c.tier] },
+      { id: 'floor', l: 'Δάπεδα', kind: 'select', choices: ch(RENO_FLOORS), def: c => ['tile', 'tile', 'wood'][c.tier] },
       { id: 'baths', l: 'Ανακαίνιση μπάνιου', kind: 'num', unit: 'τεμ.', max: 6, def: c => c.tier > 0 ? 1 : 0 },
       { id: 'kitchen', l: 'Νέα κουζίνα', kind: 'num', unit: 'μ. πάγκου', max: 15, def: c => c.tier > 0 ? 4 : 0 },
-      { id: 'elec', l: 'Ηλεκτρολογικά', kind: 'select', choices: [{ v: 'none', l: 'Χωρίς αλλαγή' }, { v: 'partial', l: 'Νέος πίνακας και μερική αλλαγή' }, { v: 'full', l: 'Πλήρης αλλαγή' }], def: c => ['none', 'full', 'full'][c.tier] },
+      { id: 'elec', l: 'Ηλεκτρολογικά', kind: 'select', choices: [{ v: 'none', l: 'Χωρίς αλλαγή' }, { v: 'partial', l: 'Νέος πίνακας και μερική αλλαγή' }, { v: 'full', l: 'Πλήρης αλλαγή' }], def: c => ['partial', 'full', 'full'][c.tier] },
       { id: 'plumb', l: 'Νέα υδραυλικά', kind: 'check', def: c => c.tier > 0 },
-      { id: 'doors', l: 'Εσωτερικές πόρτες', kind: 'num', unit: 'τεμ.', max: 20, def: c => c.tier > 0 ? round(c.qty / 18) : 0 },
+      { id: 'doors', l: 'Εσωτερικές πόρτες', kind: 'num', unit: 'τεμ.', max: 20, def: c => round(c.qty / 18) },
       { id: 'secDoor', l: 'Πόρτα ασφαλείας', kind: 'check', def: c => c.tier === 2 },
       { id: 'windows', l: 'Νέα κουφώματα (περίπου 2 m² το καθένα)', kind: 'num', unit: 'τεμ.', max: 40, def: c => c.tier === 2 ? round(c.qty / 12) : 0 },
       { id: 'win', l: 'Τύπος κουφωμάτων', kind: 'select', choices: winChoices, def: 'alu', show: c => (o(c, 'windows') || 0) > 0 },
@@ -205,14 +205,14 @@
       { id: 'clad', l: 'Φινίρισμα', kind: 'select', choices: [{ v: 'stone', l: 'Επένδυση με πέτρα' }, { v: 'plaster', l: 'Σοβάς και βαφή' }], def: 'stone' }
     ],
     pergola: [
-      { id: 'frame', l: 'Σκελετός', kind: 'select', choices: ch(FRAMES), def: 'wood' },
-      { id: 'cover', l: 'Κάλυψη', kind: 'select', choices: ch(COVERS), def: 'polycarb' }
+      { id: 'frame', l: 'Σκελετός', kind: 'select', choices: ch(FRAMES), def: c => ['wood', 'alu', 'alu'][c.tier] },
+      { id: 'cover', l: 'Κάλυψη', kind: 'select', choices: ch(COVERS), def: c => ['polycarb', 'awning', 'louvers'][c.tier] }
     ],
     fence: [
       { id: 'kind', l: 'Τύπος περίφραξης', kind: 'select', choices: ch(FENCES), def: 'rail' },
-      { id: 'gates', l: 'Αυλόπορτες', kind: 'num', unit: 'τεμ.', max: 6, def: 1 }
+      { id: 'gates', l: 'Αυλόπορτες', kind: 'num', unit: 'τεμ.', max: 6, def: 0 }
     ],
-    shed: [{ id: 'kind', l: 'Τύπος', kind: 'select', choices: ch(SHEDS), def: 'wood' }],
+    shed: [{ id: 'kind', l: 'Τύπος', kind: 'select', choices: ch(SHEDS), def: c => ['wood', 'masonry', 'masonry'][c.tier] }],
     pool: [{ id: 'finish', l: 'Επένδυση λεκάνης', kind: 'select', choices: ch(POOLF), def: 'mosaic' }]
   };
 
@@ -265,7 +265,8 @@
     const tier = c.tier;
     const regLab = c.regionK, regMat = 1 + (c.regionK - 1) * 0.5;
     const K = (P.priceK || 1) * c.siteK;
-    const labK = TIER_LAB[tier] * (P.labourK || 1) * regLab * K;
+    const key = c.type === 'small' ? c.smallItem : c.type;
+    const labK = TIER_LAB[tier] * (P.labourK || 1) * ((P.labourCal || {})[key] || 1) * regLab * K;
     const matK = (P.materialsK || 1) * regMat * K;
     const items = c.type === 'small' ? RECIPES.small[c.smallItem] : RECIPES[c.type];
     const out = [];   // { ph, l, q, u, lab:[lo,hi], mat:[lo,hi], mats:[{id,qty,lo,hi}] }
@@ -321,7 +322,7 @@
     }
     const sum = (k, i) => rows.reduce((a, r) => a + r[k][i], 0);
     const lab = [sum('lab', 0), sum('lab', 1)], mat = [sum('mat', 0), sum('mat', 1)];
-    const ohP = OVERHEAD[c.type];
+    const ohP = (P.overhead || {})[c.type] || OVERHEAD[c.type];
     const oh = [(lab[0] + mat[0]) * ohP[0], (lab[1] + mat[1]) * ohP[1]];
     const sub = [lab[0] + mat[0] + oh[0], lab[1] + mat[1] + oh[1]];
     // υλικά: συγκεντρωτικά ανά κωδικό
