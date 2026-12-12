@@ -607,6 +607,7 @@ function buildTypeDependent(resetQty) {
 
 // Τιμή ανά μονάδα για μια μόνωση (υλικά + εργασία), για να φαίνεται δίπλα στην επιλογή
 function unitPrice(e) {
+  if (e.items) { let lo = 0, hi = 0; e.items.forEach(it => { const [a, b] = unitPrice(it); lo += a * it.per; hi += b * it.per; }); return [lo, hi]; }
   const pr = x => Array.isArray(x.p[0]) ? x.p[state.tier] : x.p;
   let lo = 0, hi = 0;
   (e.mats || []).forEach(([id, per]) => { const [a, b] = pr(P.materials[id]); lo += a * per; hi += b * per; });
@@ -661,7 +662,7 @@ function update() {
   if (wasZero && q > 0) (MODEL.EXTRAS[state.type] || []).forEach(e => {
     if (!e.def) return; const el = $('ex-extrasSet-' + e.id); if (el) { el.checked = true; state.extras[e.id] = 1; }
   });
-  if (!(q > 0)) { state.extras = {}; document.querySelectorAll('#extras input[type=checkbox]').forEach(el => { el.checked = false; }); }
+  if (!(q > 0)) { Object.keys(state.extras).forEach(k => delete state.extras[k]); document.querySelectorAll('#extras input[type=checkbox]').forEach(el => { el.checked = false; }); }
   const fc = DATA.floors[state.type];
   if (fc) { state.floors = Math.min(fc.max, Math.max(fc.min, Math.round(Number($('floors').value)) || fc.min)); }
   if (qChanged) refreshDefaults();
@@ -721,7 +722,7 @@ function update() {
   $('matCount').textContent = r.materials.length;
   $('matsBox').hidden = r.materials.length === 0;
   state._summary = { lo, hi, mid, r };
-  KVIZ.render($('vizSvg'), $('vizCap'), { type: state.type, smallItem: state.smallItem, tier: state.tier, qty: q, floors: state.floors, opts: state.opts });
+  KVIZ.render($('vizSvg'), $('vizCap'), { type: state.type, smallItem: state.smallItem, tier: state.tier, qty: q, floors: state.floors, opts: state.opts, extras: state.extras });
   fillLead();
 }
 

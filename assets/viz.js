@@ -60,6 +60,16 @@
     const W = Math.sqrt(F * (apt ? 1.8 : 1.4)), D = F / W;
     const FH = 3, H = FH * fl;
     ground(b, 0, 0, W, D, 1.5);
+    // Αποθήκες (μικρά κουτιά πίσω από το κτήριο) και θέσεις στάθμευσης (στο έδαφος μπροστά, ή διακεκομμένες στο υπόγειο)
+    const ex = c.extras || {}, ns = Math.min(Math.round(ex.store || 0), 10), pc = Math.min(Math.round(ex.parkCov || 0), 12), po = Math.min(Math.round(ex.parkOpen || 0), 12), pu = Math.min(Math.round(ex.parkUnder || 0), 12);
+    const extra = [];
+    const bay = (i, y, z, cls) => { const x = i * 2.6; b.poly([iso(x, y, z), iso(x + 2.4, y, z), iso(x + 2.4, y + 5, z), iso(x, y + 5, z)], cls); };
+    for (let i = 0; i < po; i++) bay(i, D + 1.2, 0, 'v-bay');
+    for (let i = 0; i < pc; i++) { bay(i, D + 1.2 + (po ? 6 : 0), 0, 'v-bay v-bay-cov'); }
+    if (ns) extra.push(ns + (ns === 1 ? ' αποθήκη' : ' αποθήκες'));
+    if (pc) extra.push(pc + ' στεγασμένες θέσεις');
+    if (po) extra.push(po + ' ανοιχτές θέσεις');
+    if (pu) extra.push(pu + ' θέσεις υπογείου (διακεκομμένες)');
     const P = box(b, 0, 0, 0, W, D, H, 'v-plaster');
     // ζώνες ορόφων και παράθυρα
     for (let i = 0; i < fl; i++) {
@@ -85,7 +95,9 @@
       const m = 0.25;
       b.poly([P(-m, -m, H), P(W + m, -m, H), P(W + m, D + m, H), P(-m, D + m, H)], 'v-slab');
     }
-    return { cap: (apt ? 'Κάτοψη περίπου ' : 'Κάτοψη περίπου ') + fmt(W) + ' × ' + fmt(D) + ' μ. · ' + fl + (fl === 1 ? ' όροφος' : ' όροφοι') + ' · ύψος ≈ ' + fmt(H, 0) + ' μ.', k: apt ? 6 : 11 };
+    for (let i = 0; i < pu; i++) bay(i, 1, -0.05, 'v-bay v-bay-under');
+    for (let i = 0; i < ns; i++) box(b, W + 1.4, i * 2.8, 0, 2.4, 2.4, 2.4, 'v-store');
+    return { cap: (apt ? 'Κάτοψη περίπου ' : 'Κάτοψη περίπου ') + fmt(W) + ' × ' + fmt(D) + ' μ. · ' + fl + (fl === 1 ? ' όροφος' : ' όροφοι') + ' · ύψος ≈ ' + fmt(H, 0) + ' μ.' + (extra.length ? ' · ' + extra.join(', ') : ''), k: apt ? 6 : 11 };
   }
 
   // ---------- Ανακαίνιση: κάτοψη με χώρους ----------

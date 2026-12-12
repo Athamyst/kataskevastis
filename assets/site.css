@@ -310,3 +310,7 @@ article td:last-child, article th:last-child { white-space: nowrap; }
 .viz .v-coping { fill: #e8ecf0; } .viz .v-water { fill: #7fc4e6; } .viz .v-ripple { stroke: #fff; stroke-width: 1; opacity: .7; } .viz .v-ladder { fill: #fff; }
 .viz .v-scale line { stroke: var(--slate); stroke-width: 1.2; }
 .viz .v-scale text { font: 11px var(--font-body, sans-serif); fill: var(--muted); }
+.viz .v-bay { fill: #dfe4ea; stroke: #7b8a99; }
+.viz .v-bay-cov { fill: #cfe3dc; }
+.viz .v-bay-under { fill: rgba(123,138,153,.18); stroke-dasharray: 3 2; }
+.viz .v-f.v-store { fill: #f1e3d0; } .viz .v-r.v-store { fill: #d8c4a8; }

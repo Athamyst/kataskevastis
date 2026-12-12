@@ -216,6 +216,37 @@
     pool: [{ id: 'finish', l: 'Επένδυση λεκάνης', kind: 'select', choices: ch(POOLF), def: 'mosaic' }]
   };
 
+  // Αποθήκες και θέσεις στάθμευσης: συνταγές ανά τεμάχιο (ποσότητες ανά αποθήκη ή θέση), με τιμές υλικών και εργασίας
+  const STORE = {
+    id: 'store', l: 'Αποθήκες (≈ 6 τ.μ. η καθεμία)', kind: 'num', u: 'τεμ.', max: 40,
+    items: [
+      { l: 'Τοιχοποιία', u: 'm²', per: 26, mats: [['block', 1]], lab: ['masonry', 1] },
+      { l: 'Επιχρίσματα', u: 'm²', per: 52, mats: [['plaster', 30]], lab: ['plastering', 1] },
+      { l: 'Δάπεδο', u: 'm²', per: 6, mats: [['screed', 1]], lab: ['screeding', 1] },
+      { l: 'Βαφή', u: 'm²', per: 40, mats: [['paint', 0.22], ['primer', 0.1]], lab: ['painting', 1] },
+      { l: 'Πόρτα', u: 'τεμ.', per: 1, mats: [['doorIn', 1]], lab: ['doorLab', 1] },
+      { l: 'Ηλεκτρολογικά', u: 'm²', per: 6, mats: [['elecMat', 1]], lab: ['elecLab', 1] }
+    ]
+  };
+  const PARK_COV = {
+    id: 'parkCov', l: 'Θέσεις στάθμευσης στεγασμένες (πυλωτή ή ισόγειο, ≈ 12,5 τ.μ. η καθεμία)', kind: 'num', u: 'θέσεις', max: 80,
+    items: [
+      { l: 'Πλάκα δαπέδου από σκυρόδεμα', u: 'm³', per: 1.9, mats: [['concrete', 1]], lab: ['pour', 1] },
+      { l: 'Τσιμεντοκονία δαπέδου', u: 'm²', per: 12.5, mats: [['screed', 1]], lab: ['screeding', 1] },
+      { l: 'Βαφές και διαγράμμιση', u: 'm²', per: 12.5, mats: [['paint', 0.2]], lab: ['painting', 1] },
+      { l: 'Φωτισμός και ηλεκτρολογικά', u: 'm²', per: 12.5, mats: [['elecMat', 1]], lab: ['elecLab', 1] }
+    ]
+  };
+  const PARK_OPEN = {
+    id: 'parkOpen', l: 'Θέσεις στάθμευσης ανοιχτές (στην αυλή, ≈ 12,5 τ.μ. η καθεμία)', kind: 'num', u: 'θέσεις', max: 80,
+    items: [
+      { l: 'Εκσκαφή και προετοιμασία', u: 'm³', per: 3.75, lab: ['excav', 1] },
+      { l: 'Πλάκα από σκυρόδεμα', u: 'm³', per: 1.9, mats: [['concrete', 1]], lab: ['pour', 1] },
+      { l: 'Οπλισμός', u: 'kg', per: 38, mats: [['rebar', 1]], lab: ['rebarLab', 1] }
+    ]
+  };
+  const PARK_UNDER = { id: 'parkUnder', l: 'Θέσεις στάθμευσης σε υπόγειο γκαράζ (≈ 25 τ.μ. με διαδρόμους)', kind: 'num', u: 'θέσεις', direct: [16250, 23750], ms: 0.5, max: 100 };
+
   // Πρόσθετα κατ' αποκοπή (ms = μερίδιο υλικών)
   const EXTRAS = {
     house: [
@@ -223,13 +254,15 @@
       { id: 'pool', l: 'Πισίνα', kind: 'check', direct: [28000, 50000], ms: 0.55 },
       { id: 'pv', l: 'Φωτοβολταϊκό 5 kW', kind: 'check', direct: [6000, 9500], ms: 0.75 },
       { id: 'lift', l: 'Ασανσέρ', kind: 'check', direct: [18000, 30000], ms: 0.7 },
-      { id: 'yard', l: 'Διαμόρφωση αυλής και περίφραξη', kind: 'check', direct: [8000, 25000], ms: 0.5 }
+      { id: 'yard', l: 'Διαμόρφωση αυλής και περίφραξη', kind: 'check', direct: [8000, 25000], ms: 0.5 },
+      STORE, PARK_COV, PARK_OPEN
     ],
     apt: [
       { id: 'bsmt', l: 'Υπόγειο γκαράζ', kind: 'num', u: 'τ.μ.', direct: [650, 950], ms: 0.5, max: 5000 },
       { id: 'lift', l: 'Ασανσέρ', kind: 'num', u: 'τεμ.', direct: [22000, 35000], ms: 0.7, max: 10 },
       { id: 'common', l: 'Κοινόχρηστοι χώροι (είσοδος, κλιμακοστάσιο, θυροτηλέφωνα)', kind: 'check', def: true, direct: [12000, 30000], ms: 0.55 },
-      { id: 'pv', l: 'Φωτοβολταϊκό κοινοχρήστων', kind: 'check', direct: [8000, 18000], ms: 0.75 }
+      { id: 'pv', l: 'Φωτοβολταϊκό κοινοχρήστων', kind: 'check', direct: [8000, 18000], ms: 0.75 },
+      STORE, PARK_COV, PARK_OPEN, PARK_UNDER
     ],
     reno: [], small: []
   };
@@ -299,7 +332,9 @@
     for (const it of items) add(it, val(it.q, c), it.ph);
     for (const e of (EXTRAS[c.type] || [])) {
       const n = Number(c.extras[e.id]) || 0;
-      if (n > 0) add({ l: e.l + (e.kind === 'num' ? ' (' + round(n) + ' ' + e.u + ')' : ''), direct: e.direct, ms: e.ms }, n, 'Πρόσθετα');
+      if (!(n > 0)) continue;
+      if (e.items) { const k = Math.round(n); e.items.forEach(it => add({ l: e.l.replace(/ \(.*$/, '') + ' (' + k + '): ' + it.l, mats: it.mats, lab: it.lab, u: it.u }, k * it.per, 'Πρόσθετα')); }
+      else add({ l: e.l + (e.kind === 'num' ? ' (' + round(n) + ' ' + e.u + ')' : ''), direct: e.direct, ms: e.ms }, n, 'Πρόσθετα');
     }
     for (const e of (INS[c.type] || [])) {
       const v = Number(c.ins[e.id]) || 0;
