@@ -106,6 +106,7 @@
 
       <fieldset id="extrasSet" hidden>
         <legend>Πρόσθετα</legend>
+        <p class="hint">Κάθε πρόσθετο γράφει τι περιλαμβάνει. Οι τιμές είναι μέσες εκτιμήσεις για την Αττική, χωρίς ΦΠΑ, και στο σύνολο προστίθενται όφελος εργολάβου 18% και απρόβλεπτα 5%.</p>
         <div class="extras" id="extras"></div>
       </fieldset>
 
@@ -643,6 +644,7 @@ function renderList(ex, box, set, store) {
       row.append(left, right);
       row.style.gridTemplateColumns = 'minmax(0,1fr) auto';
     }
+    if (e.note) { const nt = document.createElement('div'); nt.className = 'inc'; nt.textContent = e.note; row.append(nt); }
     box.appendChild(row);
   });
 }
