@@ -72,7 +72,7 @@
         </div>
         <div>
           <label class="lbl" for="qty" id="qtyLabel">Έκταση</label>
-          <div class="unit-wrap"><input type="number" id="qty" inputmode="decimal" step="any"><span class="u" id="qtyUnit"></span></div>
+          <div class="unit-wrap"><input type="number" id="qty" inputmode="decimal" step="any" placeholder="0" min="0"><span class="u" id="qtyUnit"></span></div>
           <p class="hint" id="qtyHint"></p>
         </div>
       </div>
@@ -99,7 +99,7 @@
         </div>
         <div id="floorsWrap" hidden>
           <label class="lbl" for="floors">Όροφοι</label>
-          <input type="number" id="floors" step="1" inputmode="numeric">
+          <input type="number" id="floors" step="1" inputmode="numeric" placeholder="0">
           <p class="hint">Χρησιμοποιείται για να εκτιμηθούν οι επιφάνειες των μονώσεων.</p>
         </div>
       </div>
@@ -132,6 +132,10 @@
         <div class="range" id="perUnit"></div>
         <div class="range split" id="split"></div>
       </div>
+      <figure class="viz" id="viz">
+        <svg id="vizSvg" viewBox="0 0 360 220" role="img" aria-label="Σχηματική απεικόνιση του έργου"></svg>
+        <figcaption id="vizCap"></figcaption>
+      </figure>
       <div>
         <div class="bar" id="bar" role="img" aria-label="Κατανομή κόστους"></div>
         <ul class="legend" id="legend"></ul>
@@ -337,6 +341,7 @@
 
 <script src="/assets/prices.js"></script>
 <script src="/assets/calc-model.js"></script>
+<script src="/assets/viz.js"></script>
 <script>
 /*
   Ο υπολογιστής χρησιμοποιεί:
@@ -484,7 +489,7 @@ function calc(s) {
 const $ = id => document.getElementById(id);
 const eur = v => new Intl.NumberFormat('el-GR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(v);
 const num = (v, d) => new Intl.NumberFormat('el-GR', { maximumFractionDigits: d == null ? (v < 10 ? 1 : 0) : d }).format(v);
-const state = { type: 'house', tier: 1, smallItem: 'bbq', region: 'u01', site: 'flat', qty: 150, floors: 1, opts: {}, touched: {}, extras: {}, ins: {}, indirect: true, conting: true };
+const state = { type: 'house', tier: 1, smallItem: 'bbq', region: 'u01', site: 'flat', qty: 0, floors: 0, opts: {}, touched: {}, extras: {}, ins: {}, indirect: true, conting: true };
 const GROUPS = [
   { g: 'lab', label: 'Εργασία', color: 'var(--accent)' },
   { g: 'mat', label: 'Υλικά', color: 'var(--rebar)' },
@@ -579,15 +584,15 @@ function buildTypeDependent(resetQty) {
     });
     sel.value = state.smallItem;
   }
-  if (resetQty) state.qty = small ? DATA.small[state.smallItem].def : T.def;
-  $('qty').value = state.qty;
+  if (resetQty) state.qty = 0;
+  $('qty').value = state.qty > 0 ? state.qty : '';
   $('qtyUnit').textContent = currentUnit();
 
   radio($('tierSeg'), 'tier', T.tierNames.map((n, i) => ({ value: i, label: n, sub: T.tierSub[i] })), state.tier, v => { state.tier = Number(v); refreshDefaults(); update(); });
 
   const fc = DATA.floors[state.type];
   $('floorsWrap').hidden = !fc;
-  if (fc) { state.floors = fc.def; $('floors').min = fc.min; $('floors').max = fc.max; $('floors').value = fc.def; } else { state.floors = 1; }
+  if (fc) { state.floors = 0; $('floors').min = fc.min; $('floors').max = fc.max; $('floors').value = ''; $('floors').placeholder = '0'; } else { state.floors = 1; }
 
   renderOptions();
   state.extras = {}; state.ins = {};
@@ -622,7 +627,6 @@ function renderList(ex, box, set, store) {
     const inp = document.createElement('input'); inp.id = inpId;
     if (e.kind === 'check' || e.kind === 'auto') {
       inp.type = 'checkbox';
-      if (e.def) { inp.checked = true; store[e.id] = 1; }
       inp.addEventListener('change', () => { store[e.id] = inp.checked ? 1 : 0; update(); });
       rng.textContent = eur(plo) + ' – ' + eur(phi) + (e.kind === 'auto' ? ' ανά τ.μ.' : '');
       if (e.kind === 'auto') { rng.dataset.auto = '1'; rng._e = e; }
@@ -646,12 +650,18 @@ function update() {
   const lim = currentLimits();
   let q = Number($('qty').value);
   let hint = '';
-  if (!(q > 0)) { q = 0; hint = 'Συμπλήρωσε μια τιμή μεγαλύτερη από 0.'; }
+  if (!(q > 0)) { q = 0; if ($('qty').value !== '') hint = 'Συμπλήρωσε μια τιμή μεγαλύτερη από 0.'; }
   else if (q > lim.max) { q = lim.max; hint = 'Το εργαλείο υπολογίζει έως ' + lim.max + ' ' + currentUnit() + '. Για μεγαλύτερα έργα χρειάζεται ειδική μελέτη.'; }
   else if (q < lim.min) { hint = 'Κάτω από ' + lim.min + ' ' + currentUnit() + ' η εκτίμηση είναι λιγότερο αξιόπιστη.'; }
   $('qtyHint').textContent = hint;
   const qChanged = q !== state.qty;
+  const wasZero = !(state.qty > 0);
   state.qty = q;
+  // Με την πρώτη τιμή ενεργοποιούνται τα προτεινόμενα πρόσθετα (π.χ. κοινόχρηστοι χώροι)
+  if (wasZero && q > 0) (MODEL.EXTRAS[state.type] || []).forEach(e => {
+    if (!e.def) return; const el = $('ex-extrasSet-' + e.id); if (el) { el.checked = true; state.extras[e.id] = 1; }
+  });
+  if (!(q > 0)) { state.extras = {}; document.querySelectorAll('#extras input[type=checkbox]').forEach(el => { el.checked = false; }); }
   const fc = DATA.floors[state.type];
   if (fc) { state.floors = Math.min(fc.max, Math.max(fc.min, Math.round(Number($('floors').value)) || fc.min)); }
   if (qChanged) refreshDefaults();
@@ -663,8 +673,8 @@ function update() {
 
   const r = calc(state);
   const lo = nice(r.lo), hi = nice(r.hi), mid = nice(r.mid);
-  $('mid').textContent = q > 0 ? eur(mid) : '—';
-  $('range').innerHTML = q > 0 ? 'Εύρος <b>' + eur(lo) + '</b> έως <b>' + eur(hi) + '</b>' : '';
+  $('mid').textContent = q > 0 ? eur(mid) : eur(0);
+  $('range').innerHTML = q > 0 ? 'Εύρος <b>' + eur(lo) + '</b> έως <b>' + eur(hi) + '</b>' : 'Συμπλήρωσε την έκταση και ο υπολογισμός ξεκινά αμέσως.';
   const pu = $('perUnit');
   pu.textContent = q > 0 ? '≈ ' + eur(Math.round(r.perUnit / 10) * 10) + ' ανά ' + (state.type === 'small' ? currentUnit() : state.type === 'reno' ? 'τ.μ.' : 'τ.μ. δόμησης') : '';
   $('split').innerHTML = q > 0 ? 'Εργασία <b>' + eur(nice(r.groups.lab)) + '</b> · Υλικά <b>' + eur(nice(r.groups.mat)) + '</b>' : '';
@@ -711,6 +721,7 @@ function update() {
   $('matCount').textContent = r.materials.length;
   $('matsBox').hidden = r.materials.length === 0;
   state._summary = { lo, hi, mid, r };
+  KVIZ.render($('vizSvg'), $('vizCap'), { type: state.type, smallItem: state.smallItem, tier: state.tier, qty: q, floors: state.floors, opts: state.opts });
   fillLead();
 }
 
@@ -748,7 +759,7 @@ function init() {
   site.addEventListener('change', () => { state.site = site.value; update(); });
   $('qty').addEventListener('input', update);
   $('floors').addEventListener('input', update);
-  $('smallItem').addEventListener('change', e => { state.smallItem = e.target.value; state.qty = DATA.small[state.smallItem].def; $('qty').value = state.qty; $('qtyUnit').textContent = currentUnit(); renderOptions(); update(); });
+  $('smallItem').addEventListener('change', e => { state.smallItem = e.target.value; state.qty = 0; $('qty').value = ''; $('qtyUnit').textContent = currentUnit(); renderOptions(); update(); });
   $('indirect').addEventListener('change', e => { state.indirect = e.target.checked; update(); });
   $('conting').addEventListener('change', e => { state.conting = e.target.checked; update(); });
   $('copy').addEventListener('click', async () => {

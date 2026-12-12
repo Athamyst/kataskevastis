@@ -279,3 +279,34 @@ article .meta { color: var(--muted); font-size: 14px; }
 }
 article > :first-child { margin-top: 0; }
 article td:last-child, article th:last-child { white-space: nowrap; }
+
+/* ---------- Σχηματική απεικόνιση υπολογιστή ---------- */
+.viz { margin: 0; border: 1.5px solid var(--line); border-radius: 12px; background: linear-gradient(180deg, #fff, var(--bg)); padding: 8px 8px 10px; }
+.viz svg { display: block; width: 100%; height: auto; max-height: 260px; }
+.viz svg * { vector-effect: non-scaling-stroke; }
+.viz figcaption { font-size: 13px; color: var(--muted); text-align: center; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.viz .ghost { opacity: .35; stroke-dasharray: 4 3; }
+.viz polygon, .viz rect, .viz circle, .viz line { stroke: var(--navy); stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; fill: none; }
+.viz .v-ground { fill: #e8ecf0; stroke: none; }
+.viz .v-top { fill: #fbfcfd; }
+.viz .v-f { fill: #e9edf2; }
+.viz .v-r { fill: #cdd5de; }
+.viz .v-f.v-wood { fill: #d9b98a; } .viz .v-r.v-wood { fill: #bf9c6c; }
+.viz .v-f.v-metal { fill: #c3ccd5; } .viz .v-r.v-metal { fill: #a4afbb; }
+.viz .v-f.v-stone { fill: #d8cdbf; } .viz .v-r.v-stone { fill: #bfb2a2; }
+.viz .v-win { fill: #bfdcf2; }
+.viz .v-door { fill: #f9c9a6; }
+.viz .v-band { stroke: #9aa7b4; }
+.viz .v-slab { fill: #b9c2cc; }
+.viz .v-roof { fill: #e0855a; } .viz .v-roof2 { fill: #c96f48; }
+.viz .v-plan { fill: #fff; stroke-width: 2; }
+.viz .v-bath { fill: #bfdcf2; } .viz .v-kitchen { fill: #f9c9a6; } .viz .v-ac { fill: #2a8a7e; stroke: none; }
+.viz .v-fire { fill: #2a2f36; }
+.viz .v-frame { stroke-width: 2.4; } .viz .v-frame.v-wood { stroke: #9a7140; } .viz .v-frame.v-alu { stroke: #7b8a99; } .viz .v-frame.v-steel { stroke: #3b4a59; }
+.viz .v-awning { fill: rgba(242,106,27,.35); } .viz .v-poly { fill: rgba(191,220,242,.55); }
+.viz .v-louver { stroke-width: 2; stroke: #7b8a99; } .viz .v-reed { stroke: #b99b5c; stroke-width: .8; }
+.viz .v-mesh { stroke: #9aa7b4; stroke-width: .7; } .viz .v-bar { stroke: #3b4a59; stroke-width: 1; }
+.viz .v-gate { fill: rgba(242,106,27,.28); }
+.viz .v-coping { fill: #e8ecf0; } .viz .v-water { fill: #7fc4e6; } .viz .v-ripple { stroke: #fff; stroke-width: 1; opacity: .7; } .viz .v-ladder { fill: #fff; }
+.viz .v-scale line { stroke: var(--slate); stroke-width: 1.2; }
+.viz .v-scale text { font: 11px var(--font-body, sans-serif); fill: var(--muted); }

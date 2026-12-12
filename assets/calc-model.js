@@ -338,7 +338,8 @@
   // Αρχικές τιμές επιλογών για τον τύπο έργου
   function defaults(key, ctx) {
     const res = {};
-    (OPTIONS[key] || []).forEach(op => { res[op.id] = val(op.def, ctx); });
+    const zero = !(ctx.qty > 0);   // χωρίς έκταση όλες οι αριθμητικές τιμές και τα τικ είναι μηδέν
+    (OPTIONS[key] || []).forEach(op => { res[op.id] = zero && op.kind === 'num' ? 0 : zero && op.kind === 'check' ? false : val(op.def, ctx); });
     return res;
   }
 
