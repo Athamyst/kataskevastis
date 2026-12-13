@@ -37,7 +37,6 @@
       <a href="/#ypologistis" aria-current="page">Υπολογιστής</a>
       <a href="/#odigoi">Οδηγοί κόστους</a>
       <a href="/#epaggelmaties" class="pro">Για επαγγελματίες</a>
-      <a href="#prosfora" class="quote">Ζήτα προσφορά</a>
     </nav>
   </div>
 </header>
@@ -46,7 +45,7 @@
     <span class="kicker-pill">Δωρεάν · Τιμές 2026</span>
     <h1>Πόσο θα κοστίσει η κατασκευή σου;</h1>
     <p class="lede">Από ένα χτιστό barbeque μέχρι μια πολυκατοικία. Διάλεξε τι θα χτίσεις και δες άμεσα ένα εύρος κόστους με ανάλυση, προσαρμοσμένο στην περιοχή σου.</p>
-    <div class="ctas"><a class="btn" href="#ypologistis">Υπολόγισε τώρα</a><a class="btn light" href="#prosfora">Ζήτα προσφορά</a></div>
+    <div class="ctas"><a class="btn" href="#ypologistis">Υπολόγισε τώρα</a></div>
     <ul class="trust">
       <li><b>74</b>περιφερειακές ενότητες</li>
       <li><b>8</b>οδηγοί κόστους</li>
@@ -161,7 +160,6 @@
       </details>
       <div class="actions">
         <button type="button" id="copy">Αντιγραφή εκτίμησης</button>
-        <a class="btn ghost" href="#prosfora">Ζήτα αναλυτική προσφορά</a>
       </div>
       <p class="note" id="copyMsg" role="status"></p>
       <p class="note">Ενδεικτική εκτίμηση για προκαταρκτικό προϋπολογισμό, χωρίς ΦΠΑ. Δεν αντικαθιστά προμέτρηση ή προσφορά εργολάβου.</p>
@@ -173,9 +171,9 @@
   <div class="container">
     <div class="section-head"><span class="eyebrow">Πώς λειτουργεί</span><h2 id="howTitle">Από την ιδέα στον προϋπολογισμό, σε 3 βήματα</h2></div>
     <ol class="steps">
-      <li><h3>Υπολόγισε</h3><p>Διάλεξε έργο, τ.μ., ποιότητα και περιοχή. Βλέπεις αμέσως εύρος κόστους με ανάλυση.</p></li>
-      <li><h3>Ζήτα προσφορά</h3><p>Στείλε το αίτημά σου με ένα κλικ. Η εκτίμησή σου επισυνάπτεται αυτόματα.</p></li>
-      <li><h3>Προχώρα με σιγουριά</h3><p>Συζητάμε το έργο σου και ξέρεις από πριν τι να περιμένεις.</p></li>
+      <li><h3>Υπολόγισε</h3><p>Διάλεξε έργο, τ.μ., ποιότητα και περιοχή. Βλέπεις αμέσως εύρος κόστους και σχηματική απεικόνιση.</p></li>
+      <li><h3>Δες τι περιλαμβάνει</h3><p>Κάθε πρόσθετο γράφει τι περιλαμβάνεται και τι όχι, ώστε να ξέρεις τι υπολογίζεται.</p></li>
+      <li><h3>Προχώρα με σιγουριά</h3><p>Ξέρεις από πριν τι να περιμένεις και μπορείς να συγκρίνεις προσφορές με ασφάλεια.</p></li>
     </ol>
   </div>
 </section>
@@ -195,60 +193,6 @@
     </div>
   </div>
 </section>
-
-<div class="container">
-  <section class="panel lead" id="prosfora" aria-labelledby="leadTitle">
-    <div class="lead-side">
-      <h2 id="leadTitle">Ζήτα αναλυτική προσφορά</h2>
-      <p>Αν θέλεις πιο ακριβή εκτίμηση από την ενδεικτική, στείλε το αίτημά σου. Η εκτίμηση που έφτιαξες πιο πάνω επισυνάπτεται αυτόματα. Θα επικοινωνήσω μαζί σου για να συζητήσουμε το έργο.</p>
-      <ul>
-        <li>Χωρίς χρέωση και χωρίς δέσμευση</li>
-        <li>Απάντηση από πολιτικό μηχανικό</li>
-        <li>Τα στοιχεία σου δεν πωλούνται σε τρίτους</li>
-      </ul>
-    </div>
-    <form name="lead" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field" id="leadForm">
-      <input type="hidden" name="form-name" value="lead">
-      <input type="hidden" name="page" value="/">
-      <p class="hp" aria-hidden="true"><label>Μην συμπληρώσεις αυτό το πεδίο <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-      <div class="fields">
-        <div>
-          <label class="lbl" for="lname">Όνομα <span class="req" aria-hidden="true">*</span></label>
-          <input type="text" id="lname" name="name" required maxlength="120" autocomplete="name">
-        </div>
-        <div>
-          <label class="lbl" for="lemail">Email <span class="req" aria-hidden="true">*</span></label>
-          <input type="email" id="lemail" name="email" required maxlength="160" autocomplete="email">
-        </div>
-        <div>
-          <label class="lbl" for="lphone">Τηλέφωνο (προαιρετικό)</label>
-          <input type="tel" id="lphone" name="phone" maxlength="30" autocomplete="tel">
-        </div>
-        <div>
-          <label class="lbl" for="larea">Περιοχή του έργου (προαιρετικό)</label>
-          <input type="text" id="larea" name="area" maxlength="120">
-        </div>
-        <div class="full">
-          <label class="lbl" for="lmsg">Μήνυμα (προαιρετικό)</label>
-          <textarea id="lmsg" name="message" rows="4" maxlength="2000" placeholder="Πες μου λίγα λόγια για το έργο: οικόπεδο, χρονοδιάγραμμα, τι χρειάζεσαι."></textarea>
-        </div>
-        <div class="full">
-          <div class="lbl">Η εκτίμησή σου (επισυνάπτεται)</div>
-          <div class="est" id="leadEst">—</div>
-          <input type="hidden" name="estimate" id="leadEstField">
-        </div>
-        <div class="full consent">
-          <label><input type="checkbox" name="consent" value="yes" required><span>Συναινώ να επεξεργαστεί ο υπεύθυνος του ιστότοπου τα στοιχεία που υποβάλλω, για να επικοινωνήσει μαζί μου σχετικά με το αίτημά μου. Μπορώ να ανακαλέσω τη συναίνεσή μου ανά πάσα στιγμή. Περισσότερα στην <a href="/privacy.html">Πολιτική απορρήτου</a>. <span class="req" aria-hidden="true">*</span></span></label>
-        </div>
-        <!--
-        Όταν υπάρξουν συνεργαζόμενες εταιρείες υλικών, πρόσθεσε ΞΕΧΩΡΙΣΤΟ, προαιρετικό και μη προεπιλεγμένο πλαίσιο:
-        <div class="full consent"><label><input type="checkbox" name="consent_partners" value="yes"><span>Συναινώ να κοινοποιηθούν τα στοιχεία μου και η εκτίμηση στις εξής συνεργαζόμενες εταιρείες: [ΛΙΣΤΑ ΕΤΑΙΡΕΙΩΝ].</span></label></div>
-        -->
-      </div>
-      <button type="submit">Αποστολή αιτήματος</button>
-    </form>
-  </section>
-</div>
 
 <section class="section" id="epaggelmaties" aria-labelledby="proTitle">
   <div class="container">
@@ -330,7 +274,6 @@
         <h3>Ο ιστότοπος</h3>
         <ul>
           <li><a href="/#ypologistis">Υπολογιστής κόστους</a></li>
-          <li><a href="/#prosfora">Ζήτα προσφορά</a></li>
           <li><a href="/#epaggelmaties">Για επαγγελματίες</a></li>
           <li><a href="/privacy.html">Πολιτική απορρήτου</a></li>
         </ul>
@@ -339,7 +282,6 @@
     <div class="legal">© 2026 kataskevastis.gr · Οι τιμές είναι ενδεικτικές και δεν αντικαθιστούν μελέτη, προμέτρηση ή προσφορά.</div>
   </div>
 </footer>
-<a class="btn sticky-cta" href="#prosfora" id="stickyCta">Ζήτα δωρεάν προσφορά</a>
 
 <script src="/assets/prices.js"></script>
 <script src="/assets/calc-model.js"></script>
@@ -725,7 +667,6 @@ function update() {
   $('matCount').textContent = r.materials.length;
   state._summary = { lo, hi, mid, r };
   KVIZ.render($('vizSvg'), $('vizCap'), { type: state.type, smallItem: state.smallItem, tier: state.tier, qty: q, floors: state.floors, opts: state.opts, extras: state.extras });
-  fillLead();
 }
 
 function summaryText(full) {
@@ -744,11 +685,6 @@ function summaryText(full) {
     'Εκτίμηση: ' + eur(sm.mid) + ' (εύρος ' + eur(sm.lo) + ' έως ' + eur(sm.hi) + ')\n' +
     (full ? 'Εργασία περίπου ' + eur(nice(sm.r.groups.lab)) + ', υλικά περίπου ' + eur(nice(sm.r.groups.mat)) + '\n' +
     sm.r.lines.map(l => '- ' + l.label + ': ' + eur(nice(l.v))).join('\n') : '').trim();
-}
-
-function fillLead() {
-  const sm = state._summary; if (!sm || !(state.qty > 0)) { $('leadEst').textContent = 'Συμπλήρωσε πρώτα τον υπολογιστή πιο πάνω.'; $('leadEstField').value = ''; return; }
-  $('leadEst').textContent = summaryText(); $('leadEstField').value = summaryText(true);
 }
 
 function init() {
@@ -781,10 +717,6 @@ init();
   if (btn) {
     btn.addEventListener('click', function () { var o = bar.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
     bar.querySelectorAll('.mainnav a').forEach(function (a) { a.addEventListener('click', function () { bar.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }); });
-  }
-  var cta = document.getElementById('stickyCta'), lead = document.getElementById('prosfora');
-  if (cta && lead && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (es) { es.forEach(function (e) { cta.classList.toggle('away', e.isIntersecting); }); }, { threshold: 0.05 }).observe(lead);
   }
 })();
 </script>
