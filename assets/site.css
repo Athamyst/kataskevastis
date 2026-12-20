@@ -314,3 +314,10 @@ article td:last-child, article th:last-child { white-space: nowrap; }
 @media (max-width: 820px) { .lead { grid-template-columns: 1fr; } .lead .lead-side, .lead form { padding: 22px; } }
 .lead .ok { background: #e8f6ec; border: 1px solid #9fd3ad; color: #1d5c2e; border-radius: 10px; padding: 12px 14px; margin: 0 0 16px; font-weight: 600; }
 .lead .ok[hidden] { display: none; }
+.aff { border: 1px solid var(--line); border-left: 4px solid var(--orange); border-radius: 12px; padding: 16px 18px; margin: 24px 0; background: var(--panel); }
+.aff[hidden] { display: none; }
+.aff h2 { font-size: 18px; margin: 0 0 6px; }
+.aff .disc { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+.aff ul { margin: 0; padding-left: 18px; }
+.aff li { margin: 4px 0; }
+.aff .store { color: var(--muted); font-size: 14px; }
