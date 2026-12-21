@@ -14,10 +14,10 @@
 window.KAFF_ID = 'CD28665';
 
 window.KAFF_PROG = {
-  vidaxl:    '',  // vidaXL
+  vidaxl:    '14113-3',  // vidaXL (εγκεκριμένο 21/12/2026)
   '24home':  '11532-1',  // 24home (εγκεκριμένο 21/12/2026)
   polihome:  '',  // Polihome
-  spitishop: ''   // Spitishop
+  spitishop: '10814-1'   // Spitishop (εγκεκριμένο 21/12/2026)
 };
 
 window.KAFF_STORES = {
@@ -28,20 +28,20 @@ window.KAFF_STORES = {
 };
 
 window.KAFF = {
-  pergola_alu:   { store: 'vidaxl', dest: '', url: '' },  // Πέργκολες αλουμινίου έτοιμες
-  pergola_wood:  { store: 'vidaxl', dest: '', url: '' },  // Ξύλινες πέργκολες
-  pergola_shade: { store: 'vidaxl', dest: '', url: '' },  // Σκίαστρα, πανιά, τέντες
-  fence_mesh:    { store: 'vidaxl', dest: '', url: '' },  // Συρματοπλέγματα και πάσσαλοι
-  fence_gate:    { store: 'vidaxl', dest: '', url: '' },  // Αυλόπορτες
-  fence_panel:   { store: 'vidaxl', dest: '', url: '' },  // Πάνελ περίφραξης, καλαμωτές
-  pool_equip:    { store: 'vidaxl', dest: '', url: '' },  // Φίλτρα, αντλίες, χημικά πισίνας
-  pool_above:    { store: 'vidaxl', dest: '', url: '' },  // Υπέργειες πισίνες
-  pool_cover:    { store: 'vidaxl', dest: '', url: '' },  // Καλύμματα πισίνας
+  pergola_alu:   { store: 'vidaxl', dest: 'https://www.vidaxl.gr/catalogsearch/result?q=%CF%80%CE%AD%CF%81%CE%B3%CE%BA%CE%BF%CE%BB%CE%B1+%CE%B1%CE%BB%CE%BF%CF%85%CE%BC%CE%B9%CE%BD%CE%AF%CE%BF%CF%85', url: '' },  // Πέργκολες αλουμινίου έτοιμες
+  pergola_wood:  { store: 'vidaxl', dest: 'https://www.vidaxl.gr/catalogsearch/result?q=%CF%80%CE%AD%CF%81%CE%B3%CE%BA%CE%BF%CE%BB%CE%B1+%CE%BE%CF%8D%CE%BB%CE%B9%CE%BD%CE%B7', url: '' },  // Ξύλινες πέργκολες
+  pergola_shade: { store: 'vidaxl', dest: 'https://www.vidaxl.gr/catalogsearch/result?q=%CF%80%CE%B1%CE%BD%CE%AF+%CF%83%CE%BA%CE%AF%CE%B1%CF%83%CE%B7%CF%82', url: '' },  // Σκίαστρα, πανιά, τέντες
+  fence_mesh:    { store: 'vidaxl', dest: 'https://www.vidaxl.gr/g/502984/plegma', url: '' },  // Συρματοπλέγματα και πάσσαλοι
+  fence_gate:    { store: 'vidaxl', dest: 'https://www.vidaxl.gr/g/1788/ayloportes', url: '' },  // Αυλόπορτες
+  fence_panel:   { store: 'vidaxl', dest: 'https://www.vidaxl.gr/g/502973/panel-frachti', url: '' },  // Πάνελ περίφραξης, καλαμωτές
+  pool_equip:    { store: 'vidaxl', dest: 'https://www.vidaxl.gr/g/2832/axesoyar-pisinas-spa', url: '' },  // Φίλτρα, αντλίες, χημικά πισίνας
+  pool_above:    { store: 'vidaxl', dest: 'https://www.vidaxl.gr/g/2810/pisines', url: '' },  // Υπέργειες πισίνες
+  pool_cover:    { store: '', dest: '', url: '' },  // Καλύμματα πισίνας
   roof_coat:     { store: '',       dest: '', url: '' },  // Ελαστομερή και πολυουρεθανικά στεγανωτικά
   roof_membrane: { store: '',       dest: '', url: '' },  // Ασφαλτικές μεμβράνες
   insul_board:   { store: '',       dest: '', url: '' },  // Θερμομονωτικές πλάκες (XPS, EPS, πετροβάμβακας)
-  bbq_kit:       { store: 'vidaxl', dest: '', url: '' },  // Ψησταριές, σχάρες, εξοπλισμός barbeque
-  tools:         { store: '',       dest: '', url: '' },  // Εργαλεία
+  bbq_kit:       { store: 'vidaxl', dest: 'https://www.vidaxl.gr/catalogsearch/result?q=%CF%88%CE%B7%CF%83%CF%84%CE%B1%CF%81%CE%B9%CE%AC', url: '' },  // Ψησταριές, σχάρες, εξοπλισμός barbeque
+  tools:         { store: 'vidaxl',       dest: 'https://www.vidaxl.gr/g/1167/ergaleia', url: '' },  // Εργαλεία
   garden_furniture: { store: '24home', dest: 'https://www.24home.gr/372/el/Epipla-Kipou--Verantas/', url: '' },  // Έπιπλα κήπου και βεράντας
   garden_umbrella:  { store: '24home', dest: 'https://www.24home.gr/668/el/Xaplostres--Ompreles/', url: '' }     // Ομπρέλες και ξαπλώστρες
 };
