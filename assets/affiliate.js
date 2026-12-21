@@ -1,26 +1,59 @@
 /*
-  Σύνδεσμοι συνεργατών (affiliate) του kataskevastis.gr
-  ------------------------------------------------------
-  Εδώ μπαίνουν οι σύνδεσμοι που δίνει το δίκτυο (π.χ. Linkwise) για κάθε κατηγορία.
-  - Άφησε κενό ('') όσους δεν έχεις ακόμη: η αντίστοιχη γραμμή δεν εμφανίζεται.
-  - Αν μια ενότητα δεν έχει κανέναν σύνδεσμο, δεν εμφανίζεται καθόλου στη σελίδα.
-  - store: το όνομα του καταστήματος, όπως θα φαίνεται στον επισκέπτη.
+  Σύνδεσμοι συνεργατών (affiliate) του kataskevastis.gr, δίκτυο Linkwise
+  ----------------------------------------------------------------------
+  Ο σύνδεσμος φτιάχνεται αυτόματα με τη μορφή του Linkwise:
+    https://go.linkwi.se/z/<πρόγραμμα>/<KAFF_ID>/?lnkurl=<σελίδα καταστήματος>
+  - KAFF_ID: ο κωδικός συνεργάτη στο Linkwise.
+  - KAFF_PROG: ο κωδικός προγράμματος κάθε καταστήματος (π.χ. '12345-0'),
+    όπως φαίνεται σε έναν σύνδεσμο του καταστήματος στο Linkwise.
+    Κενό ('') = το κατάστημα δεν έχει εγκριθεί ακόμη, οι γραμμές του δεν εμφανίζονται.
+  - Σε κάθε κατηγορία: store = κλειδί του καταστήματος, dest = σελίδα του καταστήματος.
+    Αν μπει έτοιμος σύνδεσμος στο url, χρησιμοποιείται αυτός όπως είναι.
+  - Αν μια ενότητα δεν έχει κανέναν ενεργό σύνδεσμο, δεν εμφανίζεται καθόλου.
 */
+window.KAFF_ID = 'CD28665';
+
+window.KAFF_PROG = {
+  vidaxl:    '',  // vidaXL
+  '24home':  '',  // 24home
+  polihome:  '',  // Polihome
+  spitishop: ''   // Spitishop
+};
+
+window.KAFF_STORES = {
+  vidaxl:    { name: 'vidaXL',    home: 'https://www.vidaxl.gr/' },
+  '24home':  { name: '24home',    home: 'https://www.24home.gr/' },
+  polihome:  { name: 'Polihome',  home: 'https://www.polihome.gr/' },
+  spitishop: { name: 'Spitishop', home: 'https://www.spitishop.gr/' }
+};
+
 window.KAFF = {
-  pergola_alu:   { url: '', store: '' },  // Πέργκολες αλουμινίου έτοιμες
-  pergola_wood:  { url: '', store: '' },  // Ξύλινες πέργκολες
-  pergola_shade: { url: '', store: '' },  // Σκίαστρα, πανιά, τέντες
-  fence_mesh:    { url: '', store: '' },  // Συρματοπλέγματα και πάσσαλοι
-  fence_gate:    { url: '', store: '' },  // Αυλόπορτες
-  fence_panel:   { url: '', store: '' },  // Πάνελ περίφραξης, καλαμωτές
-  pool_equip:    { url: '', store: '' },  // Φίλτρα, αντλίες, χημικά πισίνας
-  pool_above:    { url: '', store: '' },  // Υπέργειες πισίνες
-  pool_cover:    { url: '', store: '' },  // Καλύμματα πισίνας
-  roof_coat:     { url: '', store: '' },  // Ελαστομερή και πολυουρεθανικά στεγανωτικά
-  roof_membrane: { url: '', store: '' },  // Ασφαλτικές μεμβράνες
-  insul_board:   { url: '', store: '' },  // Θερμομονωτικές πλάκες (XPS, EPS, πετροβάμβακας)
-  bbq_kit:       { url: '', store: '' },  // Ψησταριές, σχάρες, εξοπλισμός barbeque
-  tools:         { url: '', store: '' }   // Εργαλεία
+  pergola_alu:   { store: 'vidaxl', dest: '', url: '' },  // Πέργκολες αλουμινίου έτοιμες
+  pergola_wood:  { store: 'vidaxl', dest: '', url: '' },  // Ξύλινες πέργκολες
+  pergola_shade: { store: 'vidaxl', dest: '', url: '' },  // Σκίαστρα, πανιά, τέντες
+  fence_mesh:    { store: 'vidaxl', dest: '', url: '' },  // Συρματοπλέγματα και πάσσαλοι
+  fence_gate:    { store: 'vidaxl', dest: '', url: '' },  // Αυλόπορτες
+  fence_panel:   { store: 'vidaxl', dest: '', url: '' },  // Πάνελ περίφραξης, καλαμωτές
+  pool_equip:    { store: 'vidaxl', dest: '', url: '' },  // Φίλτρα, αντλίες, χημικά πισίνας
+  pool_above:    { store: 'vidaxl', dest: '', url: '' },  // Υπέργειες πισίνες
+  pool_cover:    { store: 'vidaxl', dest: '', url: '' },  // Καλύμματα πισίνας
+  roof_coat:     { store: '',       dest: '', url: '' },  // Ελαστομερή και πολυουρεθανικά στεγανωτικά
+  roof_membrane: { store: '',       dest: '', url: '' },  // Ασφαλτικές μεμβράνες
+  insul_board:   { store: '',       dest: '', url: '' },  // Θερμομονωτικές πλάκες (XPS, EPS, πετροβάμβακας)
+  bbq_kit:       { store: 'vidaxl', dest: '', url: '' },  // Ψησταριές, σχάρες, εξοπλισμός barbeque
+  tools:         { store: 'polihome', dest: '', url: '' } // Εργαλεία
+};
+
+window.kaffLink = function (c) {
+  if (!c) return '';
+  if (c.url) return /^https:\/\//.test(c.url) ? c.url : '';
+  var st = (window.KAFF_STORES || {})[c.store];
+  var prog = (window.KAFF_PROG || {})[c.store];
+  var id = window.KAFF_ID;
+  if (!st || !prog || !id || !/^[0-9]+-[0-9]+$/.test(prog)) return '';
+  var dest = c.dest || st.home;
+  if (!/^https:\/\//.test(dest)) return '';
+  return 'https://go.linkwi.se/z/' + prog + '/' + encodeURIComponent(id) + '/?lnkurl=' + encodeURIComponent(dest);
 };
 
 (function () {
@@ -31,12 +64,15 @@ window.KAFF = {
       box.querySelectorAll('li[data-aff]').forEach(function (li) {
         var c = cfg[li.getAttribute('data-aff')];
         var a = li.querySelector('a');
-        if (!c || !c.url || !/^https:\/\//.test(c.url) || !a) { li.remove(); return; }
-        a.href = c.url;
+        var href = window.kaffLink(c);
+        if (!href || !a) { li.remove(); return; }
+        a.href = href;
         a.rel = 'sponsored nofollow noopener';
         a.target = '_blank';
         var s = li.querySelector('.store');
-        if (s) s.textContent = c.store ? ' (' + c.store + ')' : '';
+        var st = (window.KAFF_STORES || {})[c.store];
+        var name = st ? st.name : (c.store || '');
+        if (s) s.textContent = name ? ' (' + name + ')' : '';
         shown++;
       });
       if (shown) box.hidden = false; else box.remove();
