@@ -15,7 +15,7 @@ window.KAFF_ID = 'CD28665';
 
 window.KAFF_PROG = {
   vidaxl:    '',  // vidaXL
-  '24home':  '',  // 24home
+  '24home':  '11532-1',  // 24home (εγκεκριμένο 21/12/2026)
   polihome:  '',  // Polihome
   spitishop: ''   // Spitishop
 };
@@ -41,7 +41,9 @@ window.KAFF = {
   roof_membrane: { store: '',       dest: '', url: '' },  // Ασφαλτικές μεμβράνες
   insul_board:   { store: '',       dest: '', url: '' },  // Θερμομονωτικές πλάκες (XPS, EPS, πετροβάμβακας)
   bbq_kit:       { store: 'vidaxl', dest: '', url: '' },  // Ψησταριές, σχάρες, εξοπλισμός barbeque
-  tools:         { store: 'polihome', dest: '', url: '' } // Εργαλεία
+  tools:         { store: '',       dest: '', url: '' },  // Εργαλεία
+  garden_furniture: { store: '24home', dest: 'https://www.24home.gr/372/el/Epipla-Kipou--Verantas/', url: '' },  // Έπιπλα κήπου και βεράντας
+  garden_umbrella:  { store: '24home', dest: 'https://www.24home.gr/668/el/Xaplostres--Ompreles/', url: '' }     // Ομπρέλες και ξαπλώστρες
 };
 
 window.kaffLink = function (c) {
