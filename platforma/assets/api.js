@@ -233,6 +233,6 @@
     };
   }
 
-  window.PLATFORM_API = cfg.supabaseUrl ? live() : demo();
+  window.PLATFORM_API = cfg.demo ? demo() : live();
   window.PLATFORM_API.MAX_PHOTOS = MAX_PHOTOS;
 })();
