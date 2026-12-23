@@ -24,3 +24,24 @@
                         επιλογές (δάπεδα, κουφώματα, θέρμανση κ.λπ.), πρόσθετα και μονώσεις.
   Συνιστώμενη ενημέρωση: κάθε 3 μήνες με τον δείκτη ΕΛΣΤΑΤ (priceK) και έλεγχο 10-15 βασικών
   υλικών σε τιμοκαταλόγους προμηθευτών.
+
+ΠΛΑΤΦΟΡΜΑ ΕΠΑΓΓΕΛΜΑΤΙΩΝ (/platforma/)
+
+  platforma/                 Σελίδες, κώδικας browser (assets/), κατάλογος ειδικοτήτων (assets/catalog.js)
+  netlify/functions/         Αιτήματα πελατών, επιβεβαίωση, εγκρίσεις, καθημερινός καθαρισμός
+  supabase/migrations/       Βάση δεδομένων και κανόνες πρόσβασης
+  tests/platform.test.mjs    Δοκιμές σε τοπικό Supabase
+
+  Με κενό supabaseUrl στο platforma/assets/config.js τρέχει ως επίδειξη με φανταστικά δεδομένα.
+  Με open: false δεν εμφανίζεται στο kataskevastis.gr, μόνο στις προεπισκοπήσεις.
+
+  Ενεργοποίηση:
+  1. Supabase project σε περιοχή ΕΕ (Φρανκφούρτη). Εφαρμογή των supabase/migrations με τη σειρά.
+  2. Supabase > Auth: Site URL https://kataskevastis.gr και redirect https://kataskevastis.gr/platforma/pinakas.html.
+     Custom SMTP (Resend). Στα πρότυπα «Magic Link» και «Confirm signup» να υπάρχει το {{ .Token }}.
+  3. Netlify > Environment variables: SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, SUPABASE_SECRET_KEY,
+     RESEND_API_KEY, MAIL_FROM, ADMIN_EMAIL.
+  4. config.js: supabaseUrl και supabaseKey (publishable).
+  5. Ο διαχειριστής συνδέεται μία φορά και το user id του μπαίνει στον πίνακα admins.
+  6. Πριν το open: true: στοιχεία φορέα και έλεγχος δικηγόρου σε oroi.html και aporrito.html,
+     νέο termsVersion, αφαίρεση του noindex, προσθήκη στο sitemap.xml.
