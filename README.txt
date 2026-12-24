@@ -38,7 +38,7 @@
   Ενεργοποίηση:
   1. ΕΓΙΝΕ 23/12/2026: Supabase project «kataskevastis» στη Φρανκφούρτη, με εφαρμοσμένα τα supabase/migrations.
   2. Supabase > Auth: Site URL https://kataskevastis.gr και redirect https://kataskevastis.gr/platforma/pinakas.html.
-     Custom SMTP (Resend). Στα πρότυπα «Magic Link» και «Confirm signup» να υπάρχει το {{ .Token }}.
+     Custom SMTP (Resend). Στα πρότυπα «Magic Link» και «Confirm signup» μπαίνει το supabase/templates/code.html.
   3. Netlify > Environment variables: SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, SUPABASE_SECRET_KEY,
      RESEND_API_KEY, MAIL_FROM, ADMIN_EMAIL.
   4. config.js: demo: false.
