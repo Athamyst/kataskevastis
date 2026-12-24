@@ -1,6 +1,6 @@
 // Νέο αίτημα πελάτη: αποθηκεύεται ανεπιβεβαίωτο και στέλνεται σύνδεσμος επιβεβαίωσης.
 import { randomBytes } from 'node:crypto';
-import { SITE, button, db, escapeHtml, isConfigured, json, readJson, sendEmails, sha256 } from '../lib/platform.mjs';
+import { button, db, escapeHtml, isConfigured, json, readJson, sendEmails, sha256, siteFor } from '../lib/platform.mjs';
 
 const FIELDS = ['specialty', 'area', 'city', 'description', 'timing', 'budget', 'name', 'email', 'phone'];
 
@@ -37,7 +37,7 @@ export default async (request) => {
       subject: 'Επιβεβαίωσε το αίτημά σου στο kataskevastis.gr',
       html: `<p>Γεια σου ${escapeHtml(row.name)},</p>
 <p>Λάβαμε το αίτημά σου. Πάτησε το κουμπί για να το επιβεβαιώσεις. Μόνο μετά την επιβεβαίωση θα σταλεί σε έως 5 επαγγελματίες.</p>
-${button(`${SITE}/platforma/epivevaiosi.html#${token}`, 'Επιβεβαίωση αιτήματος')}
+${button(`${siteFor(request)}/platforma/epivevaiosi.html#${token}`, 'Επιβεβαίωση αιτήματος')}
 <p>Αν δεν έκανες εσύ το αίτημα, αγνόησε αυτό το email. Θα διαγραφεί αυτόματα σε 7 ημέρες.</p>`,
     }]);
   } catch (error) {

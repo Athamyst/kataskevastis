@@ -1,5 +1,5 @@
 // Επιβεβαίωση αιτήματος: μοιράζεται σε έως 5 επαγγελματίες και ειδοποιούνται όλοι με email.
-import { SITE, button, db, escapeHtml, isConfigured, json, readJson, sendEmails, sha256 } from '../lib/platform.mjs';
+import { button, db, escapeHtml, isConfigured, json, readJson, sendEmails, sha256, siteFor } from '../lib/platform.mjs';
 
 export default async (request) => {
   if (!isConfigured()) return json({ error: 'not_open' }, 503);
@@ -25,7 +25,7 @@ export default async (request) => {
     html: `<p>Γεια σου ${escapeHtml(pro.name)},</p>
 <p>Έχεις νέο αίτημα για <b>${escapeHtml(r.specialty)}</b> (${escapeHtml(place)}).</p>
 <blockquote style="border-left:3px solid #f26a1b;margin:0;padding-left:12px;white-space:pre-line">${escapeHtml(r.description)}</blockquote>
-${button(`${SITE}/platforma/pinakas.html`, 'Δες τα στοιχεία επικοινωνίας')}`,
+${button(`${siteFor(request)}/platforma/pinakas.html`, 'Δες τα στοιχεία επικοινωνίας')}`,
   }));
   messages.push({
     to: r.email,

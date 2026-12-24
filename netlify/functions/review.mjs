@@ -1,5 +1,5 @@
 // Απόφαση διαχειριστή για προφίλ. Το δικαίωμα το ελέγχει η βάση (is_admin), όχι αυτή η function.
-import { SITE, button, db, escapeHtml, isConfigured, json, readJson, sendEmails } from '../lib/platform.mjs';
+import { button, db, escapeHtml, isConfigured, json, readJson, sendEmails, siteFor } from '../lib/platform.mjs';
 
 const SUBJECT = {
   approved: 'Το προφίλ σου εγκρίθηκε',
@@ -32,7 +32,7 @@ export default async (request) => {
       to: pro.email,
       subject: SUBJECT[body.status],
       html: `<p>Γεια σου ${escapeHtml(pro.display_name)},</p>` + (body.status === 'approved'
-        ? `<p>Το προφίλ σου είναι πλέον δημόσιο και μπορείς να λαμβάνεις αιτήματα.</p>${button(`${SITE}/platforma/pinakas.html`, 'Άνοιγμα πίνακα')}`
+        ? `<p>Το προφίλ σου είναι πλέον δημόσιο και μπορείς να λαμβάνεις αιτήματα.</p>${button(`${siteFor(request)}/platforma/pinakas.html`, 'Άνοιγμα πίνακα')}`
         : `<p>${body.status === 'rejected' ? 'Το προφίλ σου δεν δημοσιεύτηκε.' : 'Το προφίλ σου δεν εμφανίζεται πλέον.'} Αιτιολογία:</p>
 <p style="white-space:pre-line"><b>${reason}</b></p>
 <p>Αν διαφωνείς, απάντησε σε αυτό το email και θα το εξετάσουμε ξανά.</p>`),

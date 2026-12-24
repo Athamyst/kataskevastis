@@ -3,6 +3,12 @@ import { createHash } from 'node:crypto';
 
 export const SITE = process.env.URL || 'https://kataskevastis.gr';
 
+// Στις προεπισκοπήσεις οι σύνδεσμοι των email μένουν στην ίδια προεπισκόπηση.
+export const siteFor = (request) => {
+  const { origin } = new URL(request.url);
+  return /^https:\/\/deploy-preview-\d+--kataskevastis\.netlify\.app$/.test(origin) ? origin : SITE;
+};
+
 export const json = (body, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 
