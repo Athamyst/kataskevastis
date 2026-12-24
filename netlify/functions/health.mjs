@@ -14,11 +14,24 @@ export default async (request, context) => {
       databaseStatus = error.status ?? 'network';
     }
   }
+  let emailKey = false;
+  if (process.env.RESEND_API_KEY) {
+    // Δεν στέλνει email. Κλειδί μόνο για αποστολή απαντά «restricted_api_key», άρα είναι έγκυρο.
+    try {
+      const res = await fetch('https://api.resend.com/domains', { headers: { authorization: `Bearer ${process.env.RESEND_API_KEY}` } });
+      emailKey = res.ok || (await res.json()).name === 'restricted_api_key';
+    } catch {
+      emailKey = false;
+    }
+  }
   return json({
     secretKeyPresent: Boolean(process.env.SUPABASE_SECRET_KEY),
     database,
     databaseStatus,
-    email: Boolean(process.env.RESEND_API_KEY && process.env.MAIL_FROM),
+    emailKeyPresent: Boolean(process.env.RESEND_API_KEY),
+    emailKey,
+    mailFrom: Boolean(process.env.MAIL_FROM),
+    adminEmail: Boolean(process.env.ADMIN_EMAIL),
   });
 };
 
