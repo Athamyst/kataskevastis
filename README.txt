@@ -41,6 +41,7 @@
      Custom SMTP (Resend). Στα πρότυπα «Magic Link» και «Confirm signup» μπαίνει το supabase/templates/code.html.
   3. Netlify > Environment variables: SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, SUPABASE_SECRET_KEY,
      RESEND_API_KEY, MAIL_FROM, ADMIN_EMAIL.
+     Έλεγχος σε προεπισκόπηση: /api/health (δείχνει μόνο ναι/όχι). Οι αλλαγές θέλουν νέο deploy.
   4. config.js: demo: false.
   5. Ο διαχειριστής συνδέεται μία φορά και το user id του μπαίνει στον πίνακα admins.
   6. Πριν το open: true: στοιχεία φορέα και έλεγχος δικηγόρου σε oroi.html και aporrito.html,
