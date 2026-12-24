@@ -37,12 +37,12 @@
 
   Ενεργοποίηση:
   1. ΕΓΙΝΕ 23/12/2026: Supabase project «kataskevastis» στη Φρανκφούρτη, με εφαρμοσμένα τα supabase/migrations.
-  2. Supabase > Auth: Site URL https://kataskevastis.gr και redirect https://kataskevastis.gr/platforma/pinakas.html.
+  2. ΕΓΙΝΕ 24/12/2026: Supabase > Auth: Site URL https://kataskevastis.gr και redirect https://kataskevastis.gr/platforma/pinakas.html.
      Custom SMTP (Resend). Στα πρότυπα «Magic Link» και «Confirm signup» μπαίνει το supabase/templates/code.html.
-  3. Netlify > Environment variables: SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, SUPABASE_SECRET_KEY,
+  3. ΕΓΙΝΕ 24/12/2026: Netlify > Environment variables: SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, SUPABASE_SECRET_KEY,
      RESEND_API_KEY, MAIL_FROM, ADMIN_EMAIL.
      Έλεγχος σε προεπισκόπηση: /api/health (δείχνει μόνο ναι/όχι). Οι αλλαγές θέλουν νέο deploy.
-  4. config.js: demo: false.
+  4. ΕΓΙΝΕ 24/12/2026: config.js: demo: false.
   5. Ο διαχειριστής συνδέεται μία φορά και το user id του μπαίνει στον πίνακα admins.
   6. Πριν το open: true: στοιχεία φορέα και έλεγχος δικηγόρου σε oroi.html και aporrito.html,
      νέο termsVersion, αφαίρεση του noindex, προσθήκη στο sitemap.xml.
