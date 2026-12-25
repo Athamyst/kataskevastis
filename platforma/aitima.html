@@ -52,13 +52,21 @@
       <div><label class="lbl" for="q1">Τι εργασία θέλεις; <span class="req" aria-hidden="true">*</span></label><select id="q1" name="specialty" required><option value="">Διάλεξε</option></select></div>
       <div><label class="lbl" for="q2">Σε ποια περιοχή; <span class="req" aria-hidden="true">*</span></label><select id="q2" name="area" required><option value="">Διάλεξε</option></select></div>
       <div><label class="lbl" for="q3">Δήμος ή γειτονιά</label><input type="text" id="q3" name="city" maxlength="80" autocomplete="address-level2"></div>
+      <div class="full" id="place"><p class="lbl" id="placeLbl">Τοποθεσία στον χάρτη</p>
+        <button type="button" class="ghost" id="openMap" aria-describedby="placeH">Διάλεξε στον χάρτη</button>
+        <div id="mapBox" role="group" aria-labelledby="placeLbl" hidden>
+          <div class="map" id="map"></div>
+          <div class="actions"><button type="button" class="ghost" id="mapHere">Η θέση μου τώρα</button><button type="button" class="ghost" id="mapCenter">Πινέζα στο κέντρο</button><button type="button" class="ghost" id="mapClear" disabled>Αφαίρεση πινέζας</button></div>
+          <p class="hint" id="mapState" role="status">Πάτησε στον χάρτη για να βάλεις πινέζα. Μετά μπορείς να τη σύρεις.</p>
+        </div>
+        <p class="hint" id="placeH">Προαιρετικό. Οι επαγγελματίες βλέπουν το σημείο με ακρίβεια περίπου 100 μέτρων. Ο χάρτης φορτώνει από το OpenStreetMap.</p></div>
       <div><label class="lbl" for="q4">Πότε; <span class="req" aria-hidden="true">*</span></label><select id="q4" name="timing" required><option value="">Διάλεξε</option><option value="amesa">Άμεσα</option><option value="mina">Μέσα στον επόμενο μήνα</option><option value="trimino">Σε 1 έως 3 μήνες</option><option value="arg">Αργότερα, μαζεύω τιμές</option></select></div>
       <div class="full"><label class="lbl" for="q5">Περιγραφή του έργου <span class="req" aria-hidden="true">*</span></label><textarea id="q5" name="description" rows="5" required minlength="20" maxlength="2000" aria-describedby="q5h"></textarea><p class="hint" id="q5h">Τετραγωνικά, όροφος, σημερινή κατάσταση, τι θέλεις να γίνει. Μη γράψεις εδώ τηλέφωνο ή διεύθυνση.</p></div>
       <div class="full"><label class="lbl" for="q6">Προϋπολογισμός</label><input type="text" id="q6" name="budget" maxlength="60" aria-describedby="q6h"><p class="hint" id="q6h">Δεν ξέρεις; Κάνε μια <a href="/#ypologistis">ενδεικτική εκτίμηση κόστους</a>.</p></div>
       <div class="full"><label class="lbl" for="q7">Όνομα <span class="req" aria-hidden="true">*</span></label><input type="text" id="q7" name="name" required minlength="2" maxlength="120" autocomplete="name"></div>
       <div><label class="lbl" for="q8">Email <span class="req" aria-hidden="true">*</span></label><input type="email" id="q8" name="email" required maxlength="160" autocomplete="email"></div>
       <div><label class="lbl" for="q9">Τηλέφωνο <span class="req" aria-hidden="true">*</span></label><input type="tel" id="q9" name="phone" required maxlength="20" autocomplete="tel"></div>
-      <label class="consent full"><input type="checkbox" name="consent" required><span>Συμφωνώ να σταλούν η περιγραφή, το όνομα, το email και το τηλέφωνό μου σε έως 5 επαγγελματίες, για να μου κάνουν προσφορά. Μπορώ να ανακαλέσω τη συγκατάθεση οποτεδήποτε. <a href="/platforma/aporrito.html">Απόρρητο</a> · <a href="/platforma/oroi.html">Όροι</a> <span class="req" aria-hidden="true">*</span></span></label>
+      <label class="consent full"><input type="checkbox" name="consent" required><span>Συμφωνώ να σταλούν η περιγραφή, η τοποθεσία (αν τη διάλεξα), το όνομα, το email και το τηλέφωνό μου σε έως 5 επαγγελματίες, για να μου κάνουν προσφορά. Μπορώ να ανακαλέσω τη συγκατάθεση οποτεδήποτε. <a href="/platforma/aporrito.html">Απόρρητο</a> · <a href="/platforma/oroi.html">Όροι</a> <span class="req" aria-hidden="true">*</span></span></label>
     </div>
     <p class="msg" id="msg" role="alert" style="margin-top:16px" hidden></p>
     <button type="submit" style="margin-top:18px">Αποστολή αιτήματος</button>
@@ -135,6 +143,7 @@
 <script src="/platforma/assets/catalog.js"></script>
 <script src="/platforma/assets/vendor/supabase-2.121.0.js"></script>
 <script src="/platforma/assets/api.js"></script>
+<script src="/platforma/assets/map.js"></script>
 <script src="/platforma/assets/app.js"></script>
 <!-- Cloudflare Web Analytics (χωρίς cookies) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "957947db6f4245b9a145c934d5b22c0c"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

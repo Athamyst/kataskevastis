@@ -1,14 +1,15 @@
 // Επιβεβαίωση αιτήματος: μοιράζεται σε έως 5 επαγγελματίες και ειδοποιούνται όλοι με email.
-import { button, db, escapeHtml, isConfigured, json, readJson, sendEmails, sha256, siteFor } from '../lib/platform.mjs';
+import { button, db, escapeHtml, isConfigured, json, newToken, readJson, sendEmails, sha256, siteFor } from '../lib/platform.mjs';
 
 export default async (request) => {
   if (!isConfigured()) return json({ error: 'not_open' }, 503);
   const token = (await readJson(request))?.token;
   if (typeof token !== 'string' || token.length !== 43) return json({ error: 'invalid' }, 400);
 
+  const reviewToken = newToken();
   let result;
   try {
-    result = await db('rpc/confirm_request', { body: { p_hash: sha256(token) } });
+    result = await db('rpc/confirm_request', { body: { p_hash: sha256(token), p_review_hash: sha256(reviewToken) } });
   } catch (error) {
     console.error('confirm: failed', error.message);
     return json({ error: 'server' }, 500);
@@ -33,7 +34,9 @@ ${button(`${siteFor(request)}/platforma/pinakas.html`, 'Δες τα στοιχε
     html: pros.length
       ? `<p>Γεια σου ${escapeHtml(r.name)},</p><p>Το αίτημά σου στάλθηκε σε:</p>
 <ul>${pros.map((pro) => `<li>${escapeHtml(pro.name)}</li>`).join('')}</ul>
-<p>Θα επικοινωνήσουν απευθείας μαζί σου. Ζήτησε γραπτή προσφορά και σύγκρινε πριν αποφασίσεις.</p>`
+<p>Θα επικοινωνήσουν απευθείας μαζί σου. Ζήτησε γραπτή προσφορά και σύγκρινε πριν αποφασίσεις.</p>
+<p>Κράτησε αυτό το email. Όταν τελειώσει η δουλειά, γράψε από εδώ κριτική για όποιον συνεργάστηκε μαζί σου:</p>
+${button(`${siteFor(request)}/platforma/kritiki.html#${reviewToken}`, 'Γράψε κριτική')}`
       : `<p>Γεια σου ${escapeHtml(r.name)},</p><p>Δεν υπάρχει ακόμη διαθέσιμος επαγγελματίας για «${escapeHtml(r.specialty)}» στην περιοχή ${escapeHtml(r.area)}, οπότε το αίτημά σου δεν στάλθηκε σε κανέναν.</p>`,
   });
   try {

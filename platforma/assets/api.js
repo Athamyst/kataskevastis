@@ -37,6 +37,7 @@
       return list.map(function (p) {
         return {
           id: p.id, display_name: p.display_name, about: p.about, years: p.years_experience, status: p.status,
+          rating_avg: p.rating_avg, rating_count: p.rating_count,
           specialties: p.pro_specialties.map(function (s) { return s.specialty; }),
           areas: p.pro_areas.map(function (a) { return a.area; }),
           photos: p.pro_photos.map(function (f) { return { id: f.id, path: f.path, approved: f.approved, url: urls[f.path] || '' }; }),
@@ -45,9 +46,9 @@
         };
       });
     }
-    var PUBLIC = 'id, display_name, about, years_experience, status, pro_specialties(specialty), pro_areas(area), pro_photos(id, path, approved)';
+    var PUBLIC = 'id, display_name, about, years_experience, status, rating_avg, rating_count, pro_specialties(specialty), pro_areas(area), pro_photos(id, path, approved)';
     var OWN = PUBLIC + ', pro_private(afm, phone, status_reason, needs_review)';
-    var REQUEST = 'id, specialty, area, city, description, timing, budget, name, email, phone, status, created_at, confirmed_at';
+    var REQUEST = 'id, specialty, area, city, description, timing, budget, name, email, phone, status, created_at, confirmed_at, lat, lng';
 
     var api = {
       session: async function () {
@@ -71,6 +72,10 @@
       getPro: async function (id) {
         if (!/^[0-9a-f-]{36}$/.test(id)) return null;
         return (await withPhotos(await ok(sb.from('pros').select(PUBLIC).eq('id', id).eq('status', 'approved'))))[0] || null;
+      },
+      proReviews: function (id) {
+        return ok(sb.from('reviews').select('specialty, rating, body, author_name, created_at').eq('pro_id', id).eq('status', 'approved')
+          .order('created_at', { ascending: false }).limit(100));
       },
       myProfile: async function () {
         var me = await api.session();
@@ -113,6 +118,8 @@
 
       createRequest: function (r) { return post('/api/request', r); },
       confirmRequest: function (token) { return post('/api/confirm', { token: token }); },
+      reviewForm: function (token) { return post('/api/feedback', { token: token }); },
+      sendReview: function (r) { return post('/api/feedback', r); },
 
       adminPros: async function () {
         return withPhotos(await ok(sb.from('pros').select(OWN).order('created_at', { ascending: false }).limit(500)));
@@ -124,6 +131,15 @@
       review: async function (id, status, reason) {
         var me = await api.session();
         return post('/api/review', { pro: id, status: status, reason: reason }, me.token);
+      },
+      adminReviews: async function () {
+        var list = await ok(sb.from('reviews').select('id, specialty, rating, body, author_name, status, status_reason, created_at, pros(display_name), requests(name, email, phone)')
+          .order('created_at', { ascending: false }).limit(200));
+        return list.map(function (r) { return Object.assign(r, { pro_name: r.pros.display_name, customer: r.requests, reason: r.status_reason }); });
+      },
+      decideReview: async function (id, status, reason) {
+        var me = await api.session();
+        return post('/api/feedback-review', { review: id, status: status, reason: reason }, me.token);
       }
     };
     return api;
@@ -146,16 +162,26 @@
           pro('d4', 'Δείγμα: Τεχνική Εταιρεία Δ', 'Φανταστικό προφίλ για επίδειξη. Ανέγερση κατοικιών από τα θεμέλια έως το κλειδί στο χέρι.', 30, ['genikos-ergolavos', 'skyrodemata', 'chomatourgika'], ['thessaloniki', 'chalkidiki', 'kilkis']),
           pro('d5', 'Δείγμα: Ηλεκτρολόγος Ε', 'Φανταστικό προφίλ για επίδειξη που περιμένει έγκριση από τον διαχειριστή.', 6, ['ilektrologika', 'exypno-spiti'], ['peiraias'], 'pending')
         ],
-        requests: []
+        requests: [],
+        reviews: [
+          { id: 'k1', pro_id: 'd1', specialty: 'anakainiseis', rating: 5, body: 'Φανταστική κριτική για επίδειξη. Τελείωσαν στην ώρα τους και η τελική τιμή ήταν ίδια με την προσφορά.', author_name: 'Δείγμα Μ.', status: 'approved', created_at: '2026-11-20T10:00:00Z' },
+          { id: 'k2', pro_id: 'd1', specialty: 'plakidia', rating: 3, body: 'Φανταστική κριτική για επίδειξη. Καλή δουλειά στα πλακάκια, αλλά με καθυστέρηση δύο εβδομάδων.', author_name: 'Δείγμα Ν.', status: 'approved', created_at: '2026-11-02T10:00:00Z' }
+        ]
       };
     }
     var state;
     try { state = JSON.parse(localStorage.getItem(KEY)); } catch (e) { state = null; }
-    if (!state) state = seed();
+    if (!state || !state.reviews) state = seed();
     function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
     function mine() { return state.pros.find(function (p) { return p.id === 'me'; }); }
     function copy(x) { return JSON.parse(JSON.stringify(x === undefined ? null : x)); }
-    function publicView(p) { p = copy(p); p.photos = p.photos.filter(function (f) { return f.approved; }); return p; }
+    function publicView(p) { p = copy(p); p.photos = p.photos.filter(function (f) { return f.approved; }); return rated(p); }
+    function rated(p) {
+      var l = state.reviews.filter(function (r) { return r.pro_id === p.id && r.status === 'approved'; });
+      p.rating_count = l.length;
+      p.rating_avg = l.length ? Math.round(l.reduce(function (s, r) { return s + r.rating; }, 0) / l.length * 10) / 10 : null;
+      return p;
+    }
     function validAfm(v) {
       if (!/^\d{9}$/.test(v) || v === '000000000') return false;
       var sum = 0;
@@ -180,6 +206,7 @@
         var p = state.pros.find(function (x) { return x.id === id && x.status === 'approved'; });
         return p ? publicView(p) : null;
       },
+      proReviews: async function (id) { return copy(state.reviews.filter(function (r) { return r.pro_id === id && r.status === 'approved'; })); },
       myProfile: async function () { return copy(mine()); },
       saveProfile: async function (p) {
         if (!validAfm(p.afm)) throw fail('pro_private_afm_valid');
@@ -199,7 +226,7 @@
         try { save(); } catch (e) { me.photos.pop(); throw fail('demo_full'); }
       },
       removePhoto: async function (photo) { var me = mine(); me.photos = me.photos.filter(function (f) { return f.id !== photo.id; }); save(); },
-      deleteAccount: async function () { state.pros = state.pros.filter(function (p) { return p.id !== 'me'; }); state.user = null; save(); },
+      deleteAccount: async function () { state.pros = state.pros.filter(function (p) { return p.id !== 'me'; }); state.reviews = state.reviews.filter(function (r) { return r.pro_id !== 'me'; }); state.user = null; save(); },
       myRequests: async function () { return copy(state.requests.filter(function (r) { return r.to.includes('me'); })); },
       createRequest: async function (r) {
         var id = String(Date.now());
@@ -217,10 +244,38 @@
         r.status = r.matches ? 'sent' : 'unmatched';
         r.confirmed_at = new Date().toISOString();
         save();
-        return { ok: true, count: r.matches };
+        return { ok: true, count: r.matches, demoToken: r.matches ? r.id : null };
+      },
+      reviewForm: async function (token) {
+        var r = state.requests.find(function (x) { return x.id === token && x.matches; });
+        if (!r) throw fail('expired');
+        return copy({ specialty: window.PLATFORM_CATALOG.specialtyName[r.specialty], date: r.confirmed_at, name: r.name, pros: r.to.map(function (id) {
+          var v = state.reviews.find(function (x) { return x.request_id === token && x.pro_id === id; });
+          return { id: id, name: state.pros.find(function (p) { return p.id === id; }).display_name, status: v ? v.status : null };
+        }) });
+      },
+      sendReview: async function (d) {
+        var r = state.requests.find(function (x) { return x.id === d.token; });
+        state.reviews = state.reviews.filter(function (x) { return !(x.request_id === d.token && x.pro_id === d.pro); });
+        state.reviews.unshift({ id: String(Date.now()), pro_id: d.pro, request_id: d.token, specialty: r.specialty, rating: d.rating, body: d.body, author_name: d.name, status: 'pending', created_at: new Date().toISOString() });
+        save();
+        return { ok: true };
       },
       adminPros: async function () { return copy(state.pros.slice().reverse()); },
       adminRequests: async function () { return copy(state.requests); },
+      adminReviews: async function () {
+        return copy(state.reviews).map(function (r) {
+          var q = state.requests.find(function (x) { return x.id === r.request_id; }), p = state.pros.find(function (x) { return x.id === r.pro_id; });
+          return Object.assign(r, { pro_name: p ? p.display_name : 'Διαγραμμένο προφίλ', customer: q || null });
+        });
+      },
+      decideReview: async function (id, status, reason) {
+        var r = state.reviews.find(function (x) { return x.id === id; });
+        r.status = status;
+        r.reason = status === 'rejected' ? reason : null;
+        save();
+        return { ok: true, emailed: true };
+      },
       review: async function (id, status, reason) {
         var p = state.pros.find(function (x) { return x.id === id; });
         p.status = status;

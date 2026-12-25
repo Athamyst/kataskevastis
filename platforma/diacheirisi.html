@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Διαχείριση | kataskevastis.gr</title>
-<meta name="description" content="Έλεγχος προφίλ και αιτήματα.">
+<meta name="description" content="Έλεγχος προφίλ, κριτικές και αιτήματα.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
@@ -39,7 +39,7 @@
 <section class="page-hero">
   <div class="container">
     <h1>Διαχείριση πλατφόρμας</h1>
-    <p class="meta" id="sub">Έλεγχος προφίλ και αιτήματα.</p>
+    <p class="meta" id="sub">Έλεγχος προφίλ, κριτικές και αιτήματα.</p>
   </div>
 </section>
 <main id="main" class="page-body">
@@ -48,6 +48,10 @@
   <p class="msg" id="adminMsg" role="status" hidden></p>
   <div class="tabs"><button type="button" data-filter="review" aria-pressed="true"><span>Για έλεγχο (<span id="nReview">0</span>)</span></button><button type="button" data-filter="all" aria-pressed="false"><span>Όλα τα προφίλ (<span id="nAll">0</span>)</span></button></div>
   <div id="pros" class="stack"></div>
+  <h2 id="kritikes">Κριτικές (<span id="nReviews">0</span> για έλεγχο)</h2>
+  <p class="note">Απόρριψε μόνο ό,τι παραβαίνει τους <a href="/platforma/oroi.html#kritikes">κανόνες κριτικών</a>. Μια αρνητική αλλά ειλικρινής κριτική δημοσιεύεται.</p>
+  <p class="msg" id="reviewMsg" role="status" hidden></p>
+  <div id="reviews" class="stack"></div>
   <section class="panel"><h2>Τελευταία αιτήματα</h2><div id="reqs"></div></section>
 </div>
   </div>

@@ -8,6 +8,7 @@
   var TIMING = { amesa: 'Άμεσα', mina: 'Μέσα στον επόμενο μήνα', trimino: 'Σε 1 έως 3 μήνες', arg: 'Αργότερα, μαζεύω τιμές' };
   var STATUS = { pending: 'Περιμένει έγκριση', approved: 'Δημόσιο', rejected: 'Χρειάζεται διορθώσεις', suspended: 'Σε αναστολή' };
   var REQUEST_STATUS = { unconfirmed: 'Ανεπιβεβαίωτο', sent: 'Στάλθηκε', unmatched: 'Χωρίς διαθέσιμο επαγγελματία' };
+  var REVIEW_STATUS = { pending: 'Περιμένει έγκριση', approved: 'Δημόσια', rejected: 'Απορρίφθηκε' };
   var ERRORS = {
     afm_taken: 'Υπάρχει ήδη λογαριασμός με αυτό το ΑΦΜ.',
     pro_private_afm_valid: 'Το ΑΦΜ δεν είναι σωστό. Έλεγξε τα 9 ψηφία.',
@@ -21,6 +22,8 @@
     consent: 'Χρειάζεται η συγκατάθεσή σου για να σταλεί το αίτημα.',
     email: 'Δεν μπορέσαμε να στείλουμε email σε αυτή τη διεύθυνση. Έλεγξέ την και δοκίμασε ξανά.',
     expired: 'Ο σύνδεσμος δεν ισχύει πια. Στείλε νέο αίτημα.',
+    own_review: 'Δεν μπορείς να γράψεις κριτική για το δικό σου προφίλ.',
+    already_reviewed: 'Έχεις ήδη γράψει κριτική για αυτόν τον επαγγελματία.',
     forbidden: 'Δεν έχεις πρόσβαση σε αυτή την ενέργεια.',
     reason_required: 'Γράψε αιτιολογία με τουλάχιστον 10 χαρακτήρες.'
   };
@@ -61,6 +64,13 @@
   }
   function years(n) { return n == null ? '' : n === 1 ? '1 έτος εμπειρίας' : n + ' έτη εμπειρίας'; }
 
+  function stars(n) { return '<span class="stars" role="img" aria-label="' + n + ' στα 5">' + '★★★★★☆☆☆☆☆'.slice(5 - n, 10 - n) + '</span>'; }
+  function score(p) {
+    if (!p.rating_count) return '';
+    return '<span class="score"><span class="stars" aria-hidden="true">★</span> ' + esc(Number(p.rating_avg).toLocaleString('el-GR', { minimumFractionDigits: 1 })) + ' στα 5 (' +
+      (p.rating_count === 1 ? '1 κριτική' : p.rating_count + ' κριτικές') + ')</span>';
+  }
+
   var pages = {
     katalogos: async function () {
       var form = $('#filters'), out = $('#results'), count = $('#count'), turn = 0;
@@ -81,6 +91,7 @@
           return '<a class="card pro-card" href="/platforma/profil.html?id=' + esc(p.id) + '">' +
             (p.photos[0] ? '<img src="' + esc(p.photos[0].url) + '" alt="" loading="lazy">' : '') +
             '<span class="t">' + esc(p.display_name) + '</span>' +
+            score(p) +
             '<span class="d">' + esc([years(p.years), names(p.areas.slice(0, 3), cat.areaName).join(', ') + (p.areas.length > 3 ? ' και άλλες ' + (p.areas.length - 3) : '')].filter(Boolean).join(' · ')) + '</span>' +
             chips(names(p.specialties.slice(0, 4), cat.specialtyName)) +
             '<span class="go">Δες το προφίλ</span></a>';
@@ -93,7 +104,7 @@
 
     profil: async function () {
       var p = await api.getPro(params.get('id') || '');
-      var out = $('#profile');
+      var out = $('#profile'), reviews = p ? await api.proReviews(p.id) : [];
       if (!p) { out.innerHTML = '<h2>Το προφίλ δεν βρέθηκε</h2><p>Ίσως δεν είναι πια δημόσιο. <a href="/platforma/">Επιστροφή στον κατάλογο</a></p>'; return; }
       document.title = p.display_name + ' | kataskevastis.gr';
       $('h1').textContent = p.display_name;
@@ -102,6 +113,11 @@
         (p.photos.length ? '<h2>Έργα</h2>' + photosHtml(p.photos, p.display_name) : '') +
         '<h2>Ειδικότητες</h2>' + chips(names(p.specialties, cat.specialtyName)) +
         '<h2>Περιοχές</h2>' + chips(names(p.areas, cat.areaName)) +
+        '<h2 id="kritikes">Κριτικές</h2>' + (reviews.length ? '<p>' + score(p) + '</p>' + reviews.map(function (r) {
+          return '<article class="opinion">' + stars(r.rating) + ' <b>' + esc(r.author_name) + '</b><p class="d">' + esc(cat.specialtyName[r.specialty]) + ' · ' + date(r.created_at) +
+            '</p><p class="pre">' + esc(r.body) + '</p></article>';
+        }).join('') : '<p>Δεν υπάρχουν κριτικές ακόμη.</p>') +
+        '<p class="note">Κριτική γράφει μόνο όποιος έστειλε αίτημα που έφτασε στον επαγγελματία. Δεν ελέγχουμε αν έγινε τελικά το έργο. Κάθε κριτική εξετάζεται πριν δημοσιευτεί, και δημοσιεύουμε θετικές και αρνητικές. <a href="/platforma/oroi.html#kritikes">Κανόνες</a></p>' +
         '<div class="cta-box"><p>Θέλεις προσφορά;</p><a class="btn" href="/platforma/aitima.html?pro=' + esc(p.id) + '">Στείλε αίτημα</a></div>' +
         '<p class="note">Τα στοιχεία του προφίλ τα δηλώνει ο επαγγελματίας. Ζήτησε άδειες, ασφάλιση και γραπτή προσφορά πριν συμφωνήσεις. ' +
         '<a href="mailto:info@kataskevastis.gr?subject=' + encodeURIComponent('Αναφορά προφίλ ' + p.id) + '">Αναφορά προφίλ</a></p>';
@@ -116,10 +132,37 @@
         $('#chosen').hidden = false;
         $('#chosen').textContent = 'Το αίτημα θα σταλεί στον επαγγελματία «' + pro.display_name + '» και σε έως 4 ακόμη με την ίδια ειδικότητα στην περιοχή σου.';
       }
+      var place = null, picker, state = $('#mapState');
+      function picked(p) {
+        place = p;
+        $('#mapClear').disabled = !p;
+        state.textContent = p ? 'Η τοποθεσία επιλέχθηκε. Σύρε την πινέζα για να τη διορθώσεις.' : 'Πάτησε στον χάρτη για να βάλεις πινέζα. Μετά μπορείς να τη σύρεις.';
+      }
+      $('#openMap').addEventListener('click', async function () {
+        var btn = this;
+        btn.hidden = true;
+        $('#mapBox').hidden = false;
+        try { picker = await window.PLATFORM_MAP.picker($('#map'), form.area.value, picked); } catch (e) {
+          btn.hidden = false;
+          $('#mapBox').hidden = true;
+          say(msg, 'Ο χάρτης δεν φόρτωσε. Δοκίμασε ξανά ή στείλε το αίτημα χωρίς αυτόν.');
+        }
+      });
+      form.area.addEventListener('change', function () { if (picker) picker.moveTo(form.area.value); });
+      $('#mapCenter').addEventListener('click', function () { if (picker) picker.pickCenter(); });
+      $('#mapClear').addEventListener('click', function () { if (picker) picker.clear(); });
+      $('#mapHere').addEventListener('click', function () {
+        if (!picker) return;
+        var denied = function () { state.textContent = 'Δεν βρέθηκε η θέση σου. Βάλε την πινέζα με το χέρι.'; };
+        if (!navigator.geolocation) return denied();
+        state.textContent = 'Αναζήτηση θέσης…';
+        navigator.geolocation.getCurrentPosition(function (g) { picker.set({ lat: g.coords.latitude, lng: g.coords.longitude }); }, denied, { timeout: 10000 });
+      });
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         busy($('button[type=submit]', form), msg, async function () {
           var data = Object.fromEntries(new FormData(form));
+          if (place) Object.assign(data, place);
           data.consent = form.consent.checked;
           data.consent_version = cfg.termsVersion;
           if (pro) data.preferred_pro = pro.id;
@@ -145,6 +188,41 @@
             : r.count === 0 ? 'Το αίτημα επιβεβαιώθηκε, αλλά δεν υπάρχει ακόμη διαθέσιμος επαγγελματίας για αυτή την ειδικότητα και περιοχή. Δεν στάλθηκε σε κανέναν.'
             : r.count === 1 ? 'Το αίτημα στάλθηκε σε 1 επαγγελματία. Θα επικοινωνήσει απευθείας μαζί σου.'
             : 'Το αίτημα στάλθηκε σε ' + r.count + ' επαγγελματίες. Θα επικοινωνήσουν απευθείας μαζί σου.', 'ok');
+          if (r.demoToken) msg.insertAdjacentHTML('beforeend', ' <a href="/platforma/kritiki.html#' + esc(r.demoToken) + '">Επίδειξη: γράψε κριτική</a>');
+        });
+      });
+    },
+
+    kritiki: async function () {
+      var form = $('#feedback'), msg = $('#msg'), token = location.hash.slice(1), info;
+      try { info = await api.reviewForm(token); } catch (e) {
+        say(msg, e.code === 'expired' || e.code === 'invalid' ? 'Ο σύνδεσμος δεν ισχύει πια. Χρησιμοποίησε αυτόν που σου στείλαμε με email.' : errorText(e));
+        return;
+      }
+      function draw() {
+        var open = info.pros.filter(function (p) { return !p.status || p.status === 'rejected'; });
+        form.pro.length = 1;
+        open.forEach(function (p) { form.pro.add(new Option(p.name, p.id)); });
+        if (open.length === 1) form.pro.value = open[0].id;
+        form.hidden = !open.length;
+        return open.length;
+      }
+      $('#about').textContent = 'Αίτημα: ' + info.specialty + ', ' + date(info.date);
+      form.name.value = info.name.trim().split(/\s+/)[0].slice(0, 60);
+      if (!draw()) say(msg, 'Έχεις ήδη γράψει κριτική για αυτό το αίτημα. Σε ευχαριστούμε.', 'ok');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        busy($('button[type=submit]', form), msg, async function () {
+          var data = Object.fromEntries(new FormData(form));
+          await api.sendReview({ token: token, pro: data.pro, rating: +data.rating, body: data.body.trim(), name: data.name.trim(),
+            consent: form.consent.checked, consent_version: cfg.termsVersion });
+          info.pros.find(function (p) { return p.id === data.pro; }).status = 'pending';
+          form.body.value = '';
+          form.consent.checked = false;
+          $$('[name=rating]', form).forEach(function (i) { i.checked = false; });
+          var left = draw();
+          say(msg, 'Η κριτική στάλθηκε. Θα τη δούμε πριν δημοσιευτεί και θα σου στείλουμε email.' + (left ? ' Αν συνεργάστηκες και με άλλον, μπορείς να γράψεις και για αυτόν.' : ''), 'ok');
+          msg.focus();
         });
       });
     },
@@ -281,13 +359,22 @@
         busy($('button', del), $('#deleteMsg'), async function () { await api.deleteAccount(); location.href = '/platforma/'; });
       });
 
+      $('#requests').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-map]');
+        if (!btn) return;
+        var box = $('.map', btn.closest('.req')), p = btn.dataset.map.split(',');
+        box.hidden = false;
+        btn.hidden = true;
+        window.PLATFORM_MAP.show(box, { lat: +p[0], lng: +p[1] }).catch(function () { box.hidden = true; btn.hidden = false; });
+      });
       var list = await api.myRequests();
       $('#requests').innerHTML = list.length ? list.map(function (r) {
         return '<article class="req"><h3>' + esc(cat.specialtyName[r.specialty]) + '</h3><p class="d">' +
           esc([cat.areaName[r.area], r.city, date(r.confirmed_at)].filter(Boolean).join(' · ')) + '</p><p class="pre">' + esc(r.description) + '</p>' +
           '<dl><dt>Πότε</dt><dd>' + esc(TIMING[r.timing]) + '</dd>' + (r.budget ? '<dt>Προϋπολογισμός</dt><dd>' + esc(r.budget) + '</dd>' : '') +
           '<dt>Όνομα</dt><dd>' + esc(r.name) + '</dd><dt>Τηλέφωνο</dt><dd><a href="tel:' + esc(r.phone) + '">' + esc(r.phone) + '</a></dd>' +
-          '<dt>Email</dt><dd><a href="mailto:' + esc(r.email) + '">' + esc(r.email) + '</a></dd></dl></article>';
+          '<dt>Email</dt><dd><a href="mailto:' + esc(r.email) + '">' + esc(r.email) + '</a></dd></dl>' +
+          (r.lat == null ? '' : '<div class="actions"><button type="button" class="ghost" data-map="' + r.lat + ',' + r.lng + '">Δες την τοποθεσία</button><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + r.lat + ',' + r.lng + '">Άνοιγμα στο Google Maps</a></div><div class="map" hidden></div>') + '</article>';
       }).join('') : '<p class="note">Δεν έχεις αιτήματα ακόμη.' + (profile && profile.status === 'approved' ? ' Μόλις έρθει ένα, θα λάβεις email.' : ' Θα αρχίσουν να έρχονται μετά την έγκριση του προφίλ σου.') + '</p>';
     },
 
@@ -327,6 +414,37 @@
         });
       });
       await load();
+
+      var reviews = [];
+      async function loadReviews() {
+        reviews = await api.adminReviews();
+        reviews.sort(function (a, b) { return (b.status === 'pending') - (a.status === 'pending'); }); // πρώτα όσες περιμένουν
+        $('#nReviews').textContent = reviews.filter(function (r) { return r.status === 'pending'; }).length;
+        $('#reviews').innerHTML = reviews.length ? reviews.map(function (r) {
+          return '<article class="panel review" data-id="' + esc(r.id) + '"><header><h3>' + esc(r.pro_name) + '</h3><span class="tag ' + r.status + '">' + REVIEW_STATUS[r.status] + '</span></header>' +
+            '<p>' + stars(r.rating) + ' <b>' + esc(r.author_name) + '</b></p><p class="pre">' + esc(r.body) + '</p>' +
+            '<p class="d">' + esc(cat.specialtyName[r.specialty]) + ' · ' + date(r.created_at) + '</p>' +
+            '<p class="d">' + (r.customer ? 'Πελάτης: ' + esc([r.customer.name, r.customer.email, r.customer.phone].join(' · ')) : 'Το αίτημα έχει διαγραφεί.') + '</p>' +
+            (r.reason ? '<p class="d">Αιτιολογία: ' + esc(r.reason) + '</p>' : '') +
+            (r.status === 'rejected' ? '' : '<label class="lbl" for="k-' + esc(r.id) + '">Αιτιολογία (για απόρριψη)</label><textarea id="k-' + esc(r.id) + '" rows="2" maxlength="600"></textarea>') +
+            '<p class="msg" hidden></p><div class="actions">' +
+            (r.status === 'approved' ? '' : '<button type="button" data-act="approved">Δημοσίευση</button>') +
+            (r.status === 'rejected' ? '' : '<button type="button" class="ghost" data-act="rejected">' + (r.status === 'approved' ? 'Απόσυρση' : 'Απόρριψη') + '</button>') + '</div></article>';
+        }).join('') : '<p class="panel empty">Δεν υπάρχουν κριτικές ακόμη.</p>';
+      }
+      $('#reviews').addEventListener('click', function (e) {
+        var act = e.target.dataset.act;
+        if (!act) return;
+        var card = e.target.closest('.review'), msg = $('.msg', card), box = $('textarea', card), reason = act === 'rejected' ? box.value.trim() : '';
+        busy(e.target, msg, async function () {
+          if (act === 'rejected' && reason.length < 10) return say(msg, ERRORS.reason_required);
+          var r = await api.decideReview(card.dataset.id, act, reason);
+          await loadReviews();
+          say($('#reviewMsg'), r.emailed ? 'Αποθηκεύτηκε και στάλθηκαν τα email.' : 'Αποθηκεύτηκε, αλλά τα email δεν στάλθηκαν.', r.emailed ? 'ok' : 'error');
+        });
+      });
+      await loadReviews();
+
       var reqs = await api.adminRequests();
       $('#reqs').innerHTML = reqs.length ? '<div class="tablewrap"><table><thead><tr><th>Ημερομηνία</th><th>Εργασία</th><th>Περιοχή</th><th>Κατάσταση</th><th class="n">Αποδέκτες</th></tr></thead><tbody>' + reqs.map(function (r) {
         return '<tr><td>' + date(r.created_at) + '</td><td>' + esc(cat.specialtyName[r.specialty]) + '</td><td>' + esc(cat.areaName[r.area]) + '</td><td>' + REQUEST_STATUS[r.status] + '</td><td class="n">' + r.matches + '</td></tr>';

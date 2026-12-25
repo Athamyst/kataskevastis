@@ -48,12 +48,14 @@ const customer = (over = {}) => ({
 });
 const tokenFrom = (message) => message.html.match(/epivevaiosi\.html#([\w-]{43})/)[1];
 
-let admin, pros, requestFn, confirmFn, reviewFn;
+const reviewTokenFrom = (message) => message.html.match(/kritiki\.html#([\w-]{43})/)[1];
+
+let admin, pros, requestFn, confirmFn, reviewFn, feedbackFn, decideFn, dailyFn;
 
 before(async () => {
   await new Promise((r) => mail.listen(0, r));
   Object.assign(process.env, { RESEND_API_URL: `http://127.0.0.1:${mail.address().port}`, RESEND_API_KEY: 'x', MAIL_FROM: 'x@example.com' });
-  [requestFn, confirmFn, reviewFn] = await Promise.all(['request', 'confirm', 'review'].map((f) => import(`../netlify/functions/${f}.mjs`).then((m) => m.default)));
+  [requestFn, confirmFn, reviewFn, feedbackFn, decideFn, dailyFn] = await Promise.all(['request', 'confirm', 'review', 'feedback', 'feedback-review', 'daily'].map((f) => import(`../netlify/functions/${f}.mjs`).then((m) => m.default)));
   // Καθαρή αφετηρία για την ειδικότητα και την περιοχή της δοκιμής.
   for (const p of await rowsAsServer('pro_specialties?specialty=eq.limenika-erga&select=pro_id')) await api(`/auth/v1/admin/users/${p.pro_id}`, { key: SECRET, method: 'DELETE' });
   [admin, ...pros] = await Promise.all(['admin', ...Array.from({ length: 7 }, (_, i) => `pro${i}`)].map(user));
@@ -162,6 +164,103 @@ test('ο επαγγελματίας που διάλεξε ο πελάτης το
     assert.ok(outbox.some((m) => m.to[0] === p.email));
   }
   assert.equal((await call(requestFn, customer({ preferred_pro: 'x' }))).status, 400);
+});
+
+// Νέο επιβεβαιωμένο αίτημα: επιστρέφει τον σύνδεσμο κριτικής και τα στοιχεία της φόρμας.
+async function confirmed(over) {
+  outbox.length = 0;
+  assert.equal((await call(requestFn, customer(over))).status, 200);
+  assert.equal((await call(confirmFn, { token: tokenFrom(outbox[0]) })).status, 200);
+  const token = reviewTokenFrom(outbox.findLast((m) => m.to[0] === (over?.email ?? 'pelatis@example.com')));
+  return { token, form: await (await call(feedbackFn, { token })).json() };
+}
+const opinion = (over = {}) => ({ rating: 4, body: 'Τελείωσαν στην ώρα τους, καθαρή δουλειά.', name: 'Μαρία', consent: true, consent_version: 'test', ...over });
+
+test('τοποθεσία: στρογγυλεύεται, είναι προαιρετική και τη βλέπει όποιος έλαβε το αίτημα', async () => {
+  const mail = `topos-${run}@example.com`;
+  const { form } = await confirmed({ email: mail, lat: 38.36512345, lng: 20.71987654 });
+  const got = pros.find((p) => p.id === form.pros[0].id);
+  const [r] = await rows(`requests?email=eq.${mail}&select=lat,lng`, got.token);
+  assert.deepEqual(r, { lat: 38.365, lng: 20.72 });
+  assert.equal((await call(requestFn, customer({ lat: 51.5, lng: 0 }))).status, 400);
+});
+
+test('κριτική: μόνο με σύνδεσμο, για επαγγελματία που έλαβε το αίτημα, και κρυφή μέχρι την έγκριση', async () => {
+  const { token, form } = await confirmed();
+  const pro = form.pros[0].id, other = [...pros, admin].find((p) => !form.pros.some((x) => x.id === p.id)).id;
+  assert.equal((await call(feedbackFn, { token: 'a'.repeat(43) })).status, 404);
+  const send = async (over) => { const r = await call(feedbackFn, { token, pro, ...opinion(over) }); return [r.status, (await r.json()).error]; };
+  assert.deepEqual(await send({ pro: other }), [400, 'expired']);
+  assert.deepEqual(await send({ rating: 6 }), [400, 'invalid']);
+  assert.deepEqual(await send({ rating: 0 }), [400, 'invalid']);
+  assert.deepEqual(await send({ body: 'μικρό' }), [400, 'invalid']);
+  assert.deepEqual(await send({ consent: false }), [400, 'consent']);
+  assert.deepEqual(await send(), [200, undefined]);
+  assert.deepEqual(await send(), [400, 'already_reviewed']);
+
+  const pub = `reviews?pro_id=eq.${pro}&select=id,rating`, summary = async () => (await rows(`pros?id=eq.${pro}&select=rating_avg,rating_count`))[0];
+  assert.deepEqual(await rows(pub), []);
+  assert.deepEqual(await rows(pub, pros.find((p) => p.id === pro).token), []);
+  assert.deepEqual(await summary(), { rating_avg: null, rating_count: 0 });
+  const [{ id }] = await rows(pub, admin.token);
+
+  // Κανείς εκτός από τον διαχειριστή δεν αποφασίζει ή γράφει απευθείας.
+  const mine = pros.find((p) => p.id === pro).token, auth = { authorization: `Bearer ${admin.token}` };
+  assert.equal((await call(decideFn, { review: id, status: 'approved' }, { authorization: `Bearer ${mine}` })).status, 403);
+  assert.equal((await api(`/rest/v1/reviews?id=eq.${id}`, { method: 'PATCH', token: mine, body: '{"status":"approved"}' })).status, 403);
+  assert.equal((await api(`/rest/v1/reviews?id=eq.${id}`, { method: 'DELETE', token: mine })).status, 403);
+  assert.equal((await api('/rest/v1/pros?id=eq.' + pro, { method: 'PATCH', token: mine, body: '{"rating_avg":5}' })).status, 403);
+  assert.ok((await rpc('submit_review', { p_hash: 'x', p_pro: pro, p_rating: 5, p_body: 'x', p_name: 'x', p_consent_version: 'x' }, mine)).status >= 401);
+  assert.ok((await rpc('review_form', { p_hash: 'x' })).status >= 401);
+  assert.equal(await rows('review_invites?select=hash', admin.token), 403);
+
+  // Απόρριψη με αιτιολογία, διόρθωση, δημοσίευση, απόσυρση.
+  assert.equal((await call(decideFn, { review: id, status: 'rejected' }, auth)).status, 400);
+  outbox.length = 0;
+  assert.equal((await call(decideFn, { review: id, status: 'rejected', reason: 'Περιέχει τηλέφωνο τρίτου.' }, auth)).status, 200);
+  assert.deepEqual(outbox.map((m) => m.to[0]), ['pelatis@example.com']);
+  assert.deepEqual(await send({ rating: 2 }), [200, undefined]);
+  outbox.length = 0;
+  assert.equal((await call(decideFn, { review: id, status: 'approved' }, auth)).status, 200);
+  assert.equal(outbox.length, 2);
+  assert.deepEqual(await rows(pub), [{ id, rating: 2 }]);
+  assert.equal(await rows('reviews?select=request_id'), 401);
+  assert.deepEqual(await summary(), { rating_avg: 2, rating_count: 1 });
+  assert.equal((await call(decideFn, { review: id, status: 'rejected', reason: 'Δοκιμή απόσυρσης κριτικής.' }, auth)).status, 200);
+  assert.deepEqual(await rows(pub), []);
+  assert.deepEqual(await summary(), { rating_avg: null, rating_count: 0 });
+});
+
+test('κριτική: όχι για τον εαυτό του, και μένει όταν σβηστεί το αίτημα', async () => {
+  const self = pros.find((p) => p.email !== sentTo[0]);
+  const a = await confirmed({ email: self.email, preferred_pro: self.id });
+  assert.equal((await (await call(feedbackFn, { token: a.token, pro: self.id, ...opinion() })).json()).error, 'own_review');
+
+  const mail = `menei-${run}@example.com`, b = await confirmed({ email: mail });
+  await call(feedbackFn, { token: b.token, pro: b.form.pros[0].id, ...opinion({ name: 'Μένει' + run }) });
+  await api(`/rest/v1/requests?email=eq.${mail}`, { key: SECRET, method: 'DELETE' });
+  const [r] = await rowsAsServer(`reviews?author_name=eq.Μένει${run}&select=id,request_id`);
+  assert.equal(r.request_id, null);
+  assert.equal((await call(feedbackFn, { token: b.token })).status, 404);
+  assert.equal((await call(decideFn, { review: r.id, status: 'approved' }, { authorization: `Bearer ${admin.token}` })).status, 200);
+});
+
+test('υπενθύμιση για κριτική: μία φορά, μετά από 30 ημέρες, όχι σε όποιον έγραψε ήδη', async () => {
+  const [old, done, fresh] = ['palio', 'egine', 'neo'].map((n) => `${n}-${run}@example.com`);
+  await confirmed({ email: old });
+  const d = await confirmed({ email: done });
+  await call(feedbackFn, { token: d.token, pro: d.form.pros[0].id, ...opinion() });
+  await confirmed({ email: fresh });
+  const past = JSON.stringify({ confirmed_at: new Date(Date.now() - 31 * 86400000).toISOString() });
+  for (const m of [old, done]) await api(`/rest/v1/requests?email=eq.${m}`, { key: SECRET, method: 'PATCH', body: past });
+  outbox.length = 0;
+  await dailyFn();
+  const asked = outbox.filter((m) => m.subject.includes('συνεργασία'));
+  assert.deepEqual(asked.map((m) => m.to[0]), [old]);
+  assert.equal((await call(feedbackFn, { token: reviewTokenFrom(asked[0]) })).status, 200);
+  outbox.length = 0;
+  await dailyFn();
+  assert.equal(outbox.filter((m) => m.subject.includes('συνεργασία')).length, 0);
 });
 
 test('αίτημα: άκυρα στοιχεία, συγκατάθεση, bots, αποτυχία email, χωρίς επαγγελματία', async () => {

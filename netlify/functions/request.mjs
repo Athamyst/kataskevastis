@@ -1,6 +1,5 @@
 // Νέο αίτημα πελάτη: αποθηκεύεται ανεπιβεβαίωτο και στέλνεται σύνδεσμος επιβεβαίωσης.
-import { randomBytes } from 'node:crypto';
-import { button, db, escapeHtml, isConfigured, json, readJson, sendEmails, sha256, siteFor } from '../lib/platform.mjs';
+import { button, db, escapeHtml, isConfigured, json, newToken, readJson, sendEmails, sha256, siteFor } from '../lib/platform.mjs';
 
 const FIELDS = ['specialty', 'area', 'city', 'description', 'timing', 'budget', 'name', 'email', 'phone'];
 
@@ -15,9 +14,10 @@ export default async (request) => {
   for (const field of FIELDS) row[field] = String(body[field] ?? '').trim();
   row.phone = row.phone.replace(/[\s().-]/g, '');
   row.email = row.email.toLowerCase();
+  if (Number.isFinite(body.lat) && Number.isFinite(body.lng)) Object.assign(row, { lat: body.lat, lng: body.lng });
   if (body.preferred_pro) row.preferred_pro = String(body.preferred_pro);
 
-  const token = randomBytes(32).toString('base64url');
+  const token = newToken();
   let saved;
   try {
     [saved] = await db('requests?select=id', {

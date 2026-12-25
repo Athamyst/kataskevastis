@@ -5,7 +5,7 @@
 window.PLATFORM_CONFIG = {
   supabaseUrl: 'https://gbmmeomkpjcbgphybvqu.supabase.co',
   supabaseKey: 'sb_publishable_XNehiZJIeTD1PSM9E2bxkg_rbWVW_U4',
-  demo: false,
+  demo: true,
   open: false,
   termsVersion: '2026-12-sxedio'
 };

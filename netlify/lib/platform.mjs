@@ -1,5 +1,5 @@
 // Κοινά βοηθητικά για τις functions της πλατφόρμας. Χωρίς εξαρτήσεις npm.
-import { createHash } from 'node:crypto';
+import { createHash, randomBytes } from 'node:crypto';
 
 export const SITE = process.env.URL || 'https://kataskevastis.gr';
 
@@ -15,6 +15,8 @@ export const json = (body, status = 200) =>
 export const isConfigured = () => Boolean(process.env.SUPABASE_URL && process.env.SUPABASE_SECRET_KEY);
 
 export const sha256 = (value) => createHash('sha256').update(value).digest('hex');
+
+export const newToken = () => randomBytes(32).toString('base64url');
 
 export const escapeHtml = (value) =>
   String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);

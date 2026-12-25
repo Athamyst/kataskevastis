@@ -72,3 +72,12 @@
 @media (max-width: 700px) { .filters { grid-template-columns: 1fr; } .page-body .panel { padding: 18px; } }
 article table td:last-child, article table th:last-child { white-space: normal; }
 .tablewrap th, .tablewrap td { padding-right: 14px; }
+.rate { border: 0; padding: 0; margin: 0; }
+.rate b, .stars { color: var(--orange-dark); letter-spacing: 1px; }
+.score { font-weight: 600; font-size: 14.5px; }
+.opinion { border-top: 1px solid var(--line); padding: 14px 0; }
+.opinion p { margin: 4px 0 0; }
+.map { height: 340px; border-radius: 10px; border: 1.5px solid var(--line); margin: 0 0 10px; z-index: 0; }
+.map button, .map a { min-height: 0; }
+#place .actions { margin: 0 0 8px; }
+.req .actions { margin: 12px 0; }
